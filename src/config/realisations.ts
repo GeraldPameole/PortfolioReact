@@ -9,6 +9,8 @@ export interface Realisation {
   stack: string[];
   url?: string;
   image?: string;
+  /** Format de la capture : écran de téléphone (portrait) ou d'ordinateur (paysage). */
+  imageShape?: 'phone' | 'desktop';
   /** Couleurs de la vignette quand il n'y a pas de capture. */
   bg: string;
   fg: string;
@@ -59,8 +61,10 @@ export const REALISATIONS: Realisation[] = [
       'Revente de livres d’occasion entre membres.',
     ],
     stack: ['Expo (iOS, Android)', 'Next.js', 'Supabase', 'TypeScript'],
-    bg: '#0F2A2E',
-    fg: '#A5F3FC',
+    image: '/images/realisations/marginalia.webp',
+    imageShape: 'desktop',
+    bg: '#D9502E',
+    fg: '#FBF8F3',
   },
   {
     slug: 'sitebuilder',
@@ -73,7 +77,9 @@ export const REALISATIONS: Realisation[] = [
       'Envoi d’images et publication en un clic.',
     ],
     stack: ['Next.js', 'Supabase', 'Puck', 'Claude'],
-    bg: '#F4EBDD',
-    fg: '#C2410C',
+    image: '/images/realisations/sitebuilder.webp',
+    imageShape: 'desktop',
+    bg: '#1F1D1A',
+    fg: '#F6F1E7',
   },
 ];

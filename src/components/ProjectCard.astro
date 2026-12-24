@@ -7,7 +7,9 @@ const { project: p, detailed = false } = Astro.props;
 <article class={`pc ${detailed ? 'pc-detailed' : ''}`} id={detailed ? p.slug : undefined}>
   <div class="pc-visual" style={`background:${p.bg};color:${p.fg}`}>
     {p.image
-      ? <img src={p.image} alt={`Écran d'accueil de ${p.name} sur téléphone`} width="300" height="600" loading="lazy" decoding="async" />
+      ? (p.imageShape === 'desktop'
+          ? <img class="pc-shot-desktop" src={p.image} alt={`${p.name} sur ordinateur`} width="1280" height="800" loading="lazy" decoding="async" />
+          : <img src={p.image} alt={`Écran d'accueil de ${p.name} sur téléphone`} width="300" height="600" loading="lazy" decoding="async" />)
       : <span class="pc-wordmark">{p.name}</span>}
   </div>
   <div class="pc-body">
@@ -55,6 +57,11 @@ const { project: p, detailed = false } = Astro.props;
   height: auto;
   border-radius: 14px;
   box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+.pc-visual img.pc-shot-desktop {
+  width: 86%;
+  max-width: none;
+  border-radius: 10px;
 }
 .pc-wordmark {
   align-self: center;
