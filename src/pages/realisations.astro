@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { REALISATIONS } from '../config/realisations';
+---
+
+<BaseLayout title="Réalisations" description="Les applis conçues et développées par Gérald Paméole en 2026 : Miamove, Pianimo, Marginalia et SiteBuilder.">
+  <section class="section rz-hero">
+    <div class="container">
+      <h1>Ce que j'ai construit en 2026</h1>
+      <p class="rz-sub">Quatre applis, de l'idée à la mise en ligne : cadrage, design, code et tests. Deux sont déjà utilisables, les deux autres sont en cours.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container rz-grid">
+      {REALISATIONS.map((p) => <ProjectCard project={p} detailed />)}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;padding-bottom:6rem">
+    <div class="container rz-more">
+      <p>Avant ces applis, vingt ans de projets en entreprise : télécom, formation, qualité, commerce.</p>
+      <a href="/metiers" class="btn btn-secondary">Voir mon parcours</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.rz-hero { padding-top: 9rem; padding-bottom: 3rem; }
+.rz-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 16ch; }
+.rz-sub { color: var(--text-3); font-size: 1.1rem; line-height: 1.75; max-width: 600px; margin-top: 1.25rem; }
+.rz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.rz-more { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 2rem; }
+.rz-more p { color: var(--text-2); margin: 0; }
+@media (max-width: 760px) { .rz-grid { grid-template-columns: 1fr; } }
+</style>

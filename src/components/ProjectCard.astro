@@ -1,0 +1,80 @@
+---
+import type { Realisation } from '../config/realisations';
+interface Props { project: Realisation; detailed?: boolean }
+const { project: p, detailed = false } = Astro.props;
+---
+
+<article class={`pc ${detailed ? 'pc-detailed' : ''}`} id={detailed ? p.slug : undefined}>
+  <div class="pc-visual" style={`background:${p.bg};color:${p.fg}`}>
+    {p.image
+      ? <img src={p.image} alt={`Écran d'accueil de ${p.name} sur téléphone`} width="300" height="600" loading="lazy" decoding="async" />
+      : <span class="pc-wordmark">{p.name}</span>}
+  </div>
+  <div class="pc-body">
+    <div class="pc-head">
+      <h3 class="pc-title">{p.name} <span class="pc-tag">· {p.tagline}</span></h3>
+      {p.url
+        ? <span class="pc-status pc-live">En ligne</span>
+        : <span class="pc-status">En développement</span>}
+    </div>
+    <p class="pc-desc">{p.description}</p>
+    {detailed && (
+      <ul class="pc-details">
+        {p.details.map((d) => <li>{d}</li>)}
+      </ul>
+    )}
+    <p class="pc-stack">{p.stack.join(' · ')}</p>
+    <div class="pc-links">
+      {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" class="pc-link">Ouvrir {p.name}<span class="sr-only"> (nouvel onglet)</span></a>}
+      {!detailed && <a href={`/realisations#${p.slug}`} class="pc-link pc-link-quiet">En savoir plus<span class="sr-only"> sur {p.name}</span></a>}
+    </div>
+  </div>
+</article>
+
+<style>
+.pc {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 6rem;
+}
+.pc-visual {
+  height: 220px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 28px;
+}
+.pc-visual img {
+  width: 60%;
+  max-width: 240px;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+.pc-wordmark {
+  align-self: center;
+  margin-top: -28px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+}
+.pc-body { padding: 1.5rem; display: flex; flex-direction: column; gap: .7rem; flex: 1; }
+.pc-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+.pc-title { margin: 0; font-size: 1.2rem; color: var(--text-1); font-family: var(--font-sans); }
+.pc-tag { color: var(--text-3); font-weight: 500; }
+.pc-status { font-size: .8rem; color: var(--text-3); border: 1px solid var(--border); border-radius: var(--r-full); padding: .15rem .65rem; white-space: nowrap; }
+.pc-live { color: var(--green); border-color: rgba(0,245,160,.3); }
+.pc-desc { margin: 0; color: var(--text-2); line-height: 1.65; font-size: .98rem; }
+.pc-details { list-style: disc; margin: .25rem 0 0; padding-left: 1.1rem; color: var(--text-3); line-height: 1.7; font-size: .95rem; }
+.pc-stack { margin: 0; color: var(--text-3); font-size: .88rem; }
+.pc-links { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: auto; padding-top: .5rem; }
+.pc-link { font-weight: 600; font-size: .95rem; padding: .35rem 0; }
+.pc-link-quiet { color: var(--text-2); }
+.pc-detailed .pc-visual { height: 280px; }
+</style>

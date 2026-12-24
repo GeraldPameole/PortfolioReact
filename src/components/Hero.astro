@@ -11,6 +11,8 @@ const { showCanvas = true } = Astro.props;
   <div class="orb orb-violet" style="width:600px;height:600px;top:-150px;left:-100px;opacity:0.25;pointer-events:none;z-index:0;"></div>
   <div class="orb orb-cyan"   style="width:400px;height:400px;top:100px;right:-80px;opacity:0.18;pointer-events:none;z-index:0;"></div>
 
+  <div class="hero-scrim" aria-hidden="true"></div>
+
   <div class="hero-content">
     <div class="hero-tag reveal">
       <span class="tag-dot"></span>
@@ -19,72 +21,56 @@ const { showCanvas = true } = Astro.props;
 
     <h1 class="hero-title reveal reveal-delay-1">
       <span class="name-line">Gérald Paméole</span>
-      <span class="title-line gradient-text">Pilote d'activité & Expert en digitalisation</span>
+      <span class="title-line">Je pilote des projets. Et je sais les coder.</span>
     </h1>
 
     <p class="hero-desc reveal reveal-delay-2">
-      Un parcours hybride, deux décennies, quatre univers : de la <strong>formation</strong> 🎓 chez SFR au <strong>développement commercial</strong> 💼, puis du <strong>React et du Next.js</strong> ⚛️ au <strong>pilotage de réseaux critiques</strong> 📡 en télécom. Je navigue entre les mondes — et j'en fais des projets qui livrent. 🚀<br/><br/>
-      <em>Ma signature</em> ✨ : traduire la complexité, faire dialoguer les équipes, ancrer la performance dans la durée.
+      Vingt ans entre le terrain télécom, la formation et le développement web. Je fais travailler ensemble ceux qui décident, ceux qui construisent et ceux qui utilisent.
     </p>
 
-    <div class="hero-stats reveal reveal-delay-3">
-      <div class="stat"><span class="stat-val gradient-text">20+</span><span class="stat-lbl">Années d'exp.</span></div>
-      <div class="stat-sep"></div>
-      <div class="stat"><span class="stat-val gradient-text">200+</span><span class="stat-lbl">Formés</span></div>
-      <div class="stat-sep"></div>
-      <div class="stat"><span class="stat-val gradient-text">40+</span><span class="stat-lbl">Projets livrés</span></div>
-    </div>
-
-    <div class="hero-actions reveal reveal-delay-4">
-      <a href="/metiers" class="btn btn-primary">
-        Voir mes projets
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="/realisations" class="btn btn-primary">Voir mes réalisations</a>
       <a href="/cv?print=1" class="btn btn-secondary">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Télécharger le CV
       </a>
     </div>
-
-    <div class="hero-scroll" aria-hidden="true">
-      <div class="scroll-line"></div>
-      <span>Défiler</span>
-    </div>
-  </div>
-
-  <div class="hero-badges" aria-hidden="true">
-    <div class="badge badge-1 hero-float">Agile / Scrum</div>
-    <div class="badge badge-2 hero-float" style="animation-delay:1.2s">PMP Certified</div>
-    <div class="badge badge-3 hero-float" style="animation-delay:0.6s">Full Stack Dev</div>
-    <div class="badge badge-4 hero-float" style="animation-delay:1.8s">Team Lead</div>
   </div>
 </section>
 
 <style>
 .hero {
-  min-height: 100vh;
+  min-height: 88vh;
   display: flex;
   align-items: center;
-  justify-content: center;
   position: relative;
   overflow: hidden;
   padding: 8rem 1.5rem 5rem;
 }
+/* Voile sombre à gauche : l'animation reste visible à droite
+   mais ne passe plus sous le texte. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--bg-0, #050816) 0%, var(--bg-0, #050816) 38%, rgba(5,8,22,.75) 55%, rgba(5,8,22,0) 78%);
+}
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 860px;
-  text-align: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
+.hero-content > * { max-width: 620px; }
 .hero-tag {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
+  font-size: 0.9rem;
   color: var(--green);
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   padding: 0.4rem 1.1rem;
   background: rgba(0,245,160,0.08);
   border: 1px solid rgba(0,245,160,0.2);
@@ -100,82 +86,30 @@ const { showCanvas = true } = Astro.props;
 .hero-title {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1.75rem;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
   letter-spacing: -0.03em;
 }
-.name-line  { color: var(--text-1); display: block; font-size: clamp(2.8rem, 7vw, 5.5rem); }
-.title-line { display: block; font-size: clamp(1.4rem, 3.2vw, 2.4rem); font-weight: 500; letter-spacing: -0.02em; }
+.name-line  { color: var(--violet-light, #c4b5fd); display: block; font-size: 1.15rem; font-weight: 600; letter-spacing: 0; }
+.title-line { color: var(--text-1); display: block; font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1.05; }
 .hero-desc {
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   color: var(--text-3);
-  max-width: 560px;
-  margin: 0 auto 2.5rem;
-  line-height: 1.85;
+  margin: 0 0 2.25rem;
+  line-height: 1.75;
 }
-.hero-desc strong { color: var(--text-2); font-weight: 600; }
-.hero-stats {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2.5rem;
-  margin-bottom: 3rem;
-  flex-wrap: wrap;
-}
-.stat { text-align: center; }
-.stat-val { display: block; font-family: var(--font-sans); font-size: 2.1rem; font-weight: 700; line-height: 1; }
-.stat-lbl { font-size: 0.78rem; color: var(--text-3); letter-spacing: 0.05em; margin-top: 0.3rem; display: block; }
-.stat-sep { width: 1px; height: 38px; background: var(--border); }
 .hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 1rem;
-  margin-bottom: 4rem;
   flex-wrap: wrap;
 }
-.hero-scroll {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-4);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-family: var(--font-mono);
-}
-.scroll-line {
-  width: 1px; height: 40px;
-  background: linear-gradient(to bottom, var(--violet), transparent);
-  animation: float 2s ease-in-out infinite;
-}
-.hero-badges { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-/* Animation float scopée Hero (Agent 2 #4) : pausée quand la section sort
-   du viewport — évite que 4 layers GPU animées tournent en permanence
-   alors que le hero n'est plus visible. */
-.hero-float { animation: float 6s ease-in-out infinite; }
-.hero:not(.in-view) .hero-float { animation-play-state: paused; }
-.badge {
-  position: absolute;
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  font-weight: 500;
-  color: var(--text-3);
-  padding: 0.45rem 0.9rem;
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  backdrop-filter: blur(8px);
-  white-space: nowrap;
-}
-.badge-1 { top: 22%; left: 6%; }
-.badge-2 { top: 28%; right: 6%; }
-.badge-3 { bottom: 30%; left: 8%; }
-.badge-4 { bottom: 26%; right: 8%; }
+.hero :global(#three-bg-label) { bottom: 5.5rem; }
 @media (max-width: 768px) {
-  .hero-badges, .stat-sep { display: none; }
-  .hero-stats { gap: 1.5rem; }
+  .hero { min-height: auto; padding: 7rem 1.25rem 3.5rem; }
+  .hero-scrim { background: rgba(5,8,22,.86); }
+  .hero :global(#three-bg-label), .hero :global(#cosmic-pills) { display: none; }
+  .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
 }
 </style>
 

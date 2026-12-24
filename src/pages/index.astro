@@ -4,143 +4,78 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { REALISATIONS } from '../config/realisations';
 
 const allArticles = await getCollection('articles');
 const recentArticles = allArticles
   .sort((a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime())
-  .slice(0, 6);
+  .slice(0, 3);
 
-const DOMAINS = [
-  { name: 'Gestion de Projet',       icon: '🗂️', color: 'blue',   desc: 'Agile, Scrum, Prince2, risques et parties prenantes.' },
-  { name: 'Leadership & Management', icon: '🎯', color: 'violet', desc: 'Management d\'équipe, performance, leadership situationnel.' },
-  { name: 'Transformation Digitale', icon: '🚀', color: 'cyan',   desc: 'Conduite du changement, feuille de route, adoption des outils.' },
-  { name: 'Formation',               icon: '🎓', color: 'green',  desc: 'Ingénierie pédagogique, e-learning, développement des compétences.' },
-  { name: 'Développement Web',       icon: '💻', color: 'orange', desc: 'React, TypeScript, Astro, architecture applicative.' },
-  { name: 'Qualité & Process',       icon: '✅', color: 'pink',   desc: 'ISO 9001, Lean, Six Sigma, optimisation des processus.' },
-];
-
-const SERVICES = [
-  { title: 'Pilotage de projet',      desc: 'Cadrage, planning, suivi et livraison de projets complexes multi-acteurs.',              icon: '📋' },
-  { title: 'Conseil en organisation', desc: 'Audit organisationnel, restructuration des processus et accompagnement au changement.',   icon: '🏗️' },
-  { title: 'Formation & coaching',    desc: 'Programmes sur mesure, ateliers et coaching de managers en entreprise.',                  icon: '🎓' },
-  { title: 'Développement web',       desc: 'Création d\'applications web modernes, performantes et accessibles.',                     icon: '💻' },
-];
-
-const colorMap: Record<string, { bg: string; border: string; text: string }> = {
-  blue:   { bg:'rgba(59,130,246,0.08)',  border:'rgba(59,130,246,0.25)',  text:'#93c5fd' },
-  violet: { bg:'rgba(145,94,255,0.08)',  border:'rgba(145,94,255,0.25)', text:'#c4b5fd' },
-  cyan:   { bg:'rgba(0,207,253,0.07)',   border:'rgba(0,207,253,0.25)',  text:'#67e8f9' },
-  green:  { bg:'rgba(34,197,94,0.07)',   border:'rgba(34,197,94,0.25)',  text:'#86efac' },
-  orange: { bg:'rgba(249,115,22,0.08)',  border:'rgba(249,115,22,0.25)', text:'#fdba74' },
-  pink:   { bg:'rgba(244,114,182,0.07)',border:'rgba(244,114,182,0.25)',text:'#f9a8d4' },
-};
+// Frise du parcours : les six métiers, du plus ancien au plus récent.
+const works = (await getCollection('work'))
+  .sort((a, b) => new Date(a.data.publishDate).getTime() - new Date(b.data.publishDate).getTime());
+const TIMELINE_COLORS = ['#f472b6', '#fbbf24', '#a78bfa', '#fb923c', '#34d399', '#60a5fa'];
 ---
 
-<BaseLayout title="Portfolio" description="Chef de projet Pilotage d'Activité & Expert en digitalisation — 20 ans d'expérience en télécom, management et développement web.">
+<BaseLayout title="Portfolio" description="Gérald Paméole — je pilote des projets et je sais les coder. 20 ans entre télécom, formation et développement web.">
 
   <Hero />
 
-  <!-- DOMAINS -->
+  <!-- CHIFFRES -->
+  <section class="proof" aria-label="En chiffres">
+    <div class="container proof-grid">
+      <div><span class="proof-val">20 ans</span><span class="proof-lbl">d'expérience terrain</span></div>
+      <div><span class="proof-val">200+</span><span class="proof-lbl">personnes formées</span></div>
+      <div><span class="proof-val">{allArticles.length}</span><span class="proof-lbl">articles publiés</span></div>
+      <div><span class="proof-val proof-names">SFR · KEOS Telecom · Activ'Partners</span><span class="proof-lbl">ils m'ont fait confiance</span></div>
+    </div>
+  </section>
+
+  <!-- RÉALISATIONS -->
   <section class="section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label reveal">Expertise</span>
-        <h2 class="reveal reveal-delay-1">Domaines de <span class="gradient-text">compétences</span></h2>
-        <p class="section-sub reveal reveal-delay-2">6 domaines couvrant la gestion, le digital, la formation et le développement.</p>
+      <div class="row-head">
+        <h2>Ce que j'ai construit en 2026</h2>
+        <a href="/realisations" class="row-link">Toutes les réalisations</a>
       </div>
-      <div class="domains-grid">
-        {DOMAINS.map((d, i) => {
-          const c = colorMap[d.color];
-          return (
-            <a href="/domaines" class="domain-card reveal" style={`transition-delay:${i*0.07}s`}>
-              <div class="domain-icon" style={`background:${c.bg};border-color:${c.border}`}><span>{d.icon}</span></div>
-              <h3 class="domain-name" style={`color:${c.text}`}>{d.name}</h3>
-              <p class="domain-desc">{d.desc}</p>
-              <span class="domain-arrow" style={`color:${c.text}`}>→</span>
+      <div class="projects-grid">
+        {REALISATIONS.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section class="section parcours">
+    <div class="container">
+      <div class="parcours-head">
+        <h2>{works.length === 6 ? 'Six métiers' : `${works.length} métiers`}, un même fil</h2>
+        <p>Chaque étape explique la suivante : le terrain m'a appris à former, la formation à piloter, le pilotage à coder ce qui manquait.</p>
+      </div>
+      <ol class="timeline">
+        {works.map((w, i) => (
+          <li style={`--c:${TIMELINE_COLORS[i % TIMELINE_COLORS.length]}`}>
+            <a href={`/metiers/${w.slug}`}>
+              <span class="tl-year">{new Date(w.data.publishDate).getFullYear()}</span>
+              <span class="tl-title">{w.data.title}</span>
+              {w.data.company && <span class="tl-company">{w.data.company}</span>}
             </a>
-          );
-        })}
-      </div>
+          </li>
+        ))}
+      </ol>
+      <a href="/metiers" class="row-link">Le parcours en détail, avec les compétences</a>
     </div>
   </section>
-
-  <div class="divider-glow container"></div>
-
-  <!-- SERVICES -->
-  <section class="section">
-    <div class="container">
-      <div class="services-layout">
-        <div class="services-left reveal">
-          <span class="section-label">Services</span>
-          <h2 style="margin-top:1rem">Ce que je<br/><span class="gradient-text">peux faire</span><br/>pour vous</h2>
-          <p style="color:var(--text-3);margin-top:1.5rem;line-height:1.85">Que vous ayez besoin d'un chef de projet, d'un formateur ou d'un développeur — j'interviens sur l'ensemble de vos projets.</p>
-          <a href="/contact" class="btn btn-primary" style="margin-top:2rem">Parlons de votre projet →</a>
-        </div>
-        <div class="services-right">
-          {SERVICES.map((s, i) => (
-            <div class="service-card glass-card reveal" style={`transition-delay:${i*0.1}s`}>
-              <span class="service-icon">{s.icon}</span>
-              <div><h3 class="service-title">{s.title}</h3><p class="service-desc">{s.desc}</p></div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider-glow container"></div>
-
-  <!-- TESTIMONIALS TEASER -->
-  <section class="section section-testimonials-teaser">
-    <div class="container">
-      <div class="teaser-header reveal">
-        <p class="teaser-label">Ils m'ont fait confiance</p>
-        <a href="/about#temoignages" class="teaser-link">Voir tous les témoignages →</a>
-      </div>
-      <div class="teaser-grid">
-        <div class="teaser-card reveal" style="transition-delay:0.05s">
-          <span class="teaser-quote-mark">"</span>
-          <p class="teaser-text">Sa capacité à anticiper les blocages et à maintenir une communication fluide nous a permis d'atteindre nos objectifs de délai malgré les imprévus. Un chef de projet dont on sait qu'il ne lâchera pas le fil.</p>
-          <div class="teaser-author">
-            <div class="teaser-avatar">MC</div>
-            <div>
-              <span class="teaser-name">Marc Chevallier</span>
-              <span class="teaser-role">Directeur Opérations · KEOS TELECOM</span>
-            </div>
-          </div>
-        </div>
-        <div class="teaser-card reveal" style="transition-delay:0.12s">
-          <span class="teaser-quote-mark">"</span>
-          <p class="teaser-text">Le temps de chargement a été divisé par deux, et le code est resté maintenable bien après sa mission. Il sait aussi expliquer ses choix techniques à des interlocuteurs non-développeurs, ce qui est précieux.</p>
-          <div class="teaser-author">
-            <div class="teaser-avatar">SL</div>
-            <div>
-              <span class="teaser-name">Sophie Leroux</span>
-              <span class="teaser-role">Responsable Produit · ACTIV PARTNERS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider-glow container"></div>
 
   <!-- ARTICLES -->
   <section class="section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label reveal">Contenu</span>
-        <h2 class="reveal reveal-delay-1">Articles <span class="gradient-text">récents</span></h2>
-        <p class="section-sub reveal reveal-delay-2">{allArticles.length} articles sur le management, la tech et la transformation digitale.</p>
+      <div class="row-head">
+        <h2>Un article par semaine</h2>
+        <a href="/blog" class="row-link">Les {allArticles.length} articles</a>
       </div>
       <div class="articles-grid">
-        {recentArticles.map((a, i) => (
-          <div class="reveal" style={`transition-delay:${i*0.08}s`}><ArticleCard article={a} /></div>
-        ))}
-      </div>
-      <div style="text-align:center;margin-top:2.5rem" class="reveal">
-        <a href="/blog" class="btn btn-secondary">Voir tous les articles →</a>
+        {recentArticles.map((a) => <ArticleCard article={a} />)}
       </div>
     </div>
   </section>
@@ -148,20 +83,15 @@ const colorMap: Record<string, { bg: string; border: string; text: string }> = {
   <!-- NEWSLETTER -->
   <NewsletterBand />
 
-  <!-- CTA -->
-  <section class="section" style="padding-bottom:8rem">
+  <!-- CONTACT -->
+  <section class="section" style="padding-bottom:7rem">
     <div class="container">
-      <div class="cta-card reveal">
-        <div class="cta-orb" style="width:350px;height:350px;top:-100px;right:-80px;background:radial-gradient(circle,rgba(145,94,255,0.35),transparent 70%);filter:blur(40px);position:absolute;border-radius:50%;pointer-events:none;"></div>
-        <div class="cta-orb" style="width:250px;height:250px;bottom:-60px;left:-40px;background:radial-gradient(circle,rgba(0,207,253,0.25),transparent 70%);filter:blur(35px);position:absolute;border-radius:50%;pointer-events:none;"></div>
-        <div style="position:relative;z-index:1;text-align:center">
-          <span class="section-label" style="display:inline-block;margin-bottom:1.5rem">Collaboration</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem">Prêt à <span class="gradient-text">travailler ensemble</span> ?</h2>
-          <p style="color:var(--text-3);font-size:1.05rem;margin-bottom:2rem;max-width:460px;margin-left:auto;margin-right:auto">Discutons de votre projet, vos besoins, vos ambitions. Je réponds sous 24h.</p>
-          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
-            <a href="/contact" class="btn btn-primary">Prendre contact</a>
-            <a href="/metiers" class="btn btn-ghost">Voir mes réalisations</a>
-          </div>
+      <div class="cta-card">
+        <h2>Un projet à piloter, une équipe à former, une appli à lancer ?</h2>
+        <p>Écrivez-moi : je réponds sous 24 h.</p>
+        <div class="cta-actions">
+          <a href="/contact" class="btn btn-primary">Me contacter</a>
+          <a href="/realisations" class="btn btn-ghost">Voir mes réalisations</a>
         </div>
       </div>
     </div>
@@ -170,162 +100,51 @@ const colorMap: Record<string, { bg: string; border: string; text: string }> = {
 </BaseLayout>
 
 <style>
-.section-sub { color:var(--text-3); max-width:500px; margin:.75rem auto 0; font-size:1rem; }
+.proof { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2rem 0; }
+.proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.proof-grid > div { display: flex; flex-direction: column; gap: .3rem; }
+.proof-val { font-family: var(--font-sans); font-size: 2rem; font-weight: 700; color: var(--text-1); line-height: 1.1; }
+.proof-names { font-size: 1.15rem; line-height: 1.35; }
+.proof-lbl { font-size: .9rem; color: var(--text-3); }
 
-.domains-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:1.25rem;
-}
-.domain-card {
-  background:var(--bg-card);
-  border:1px solid var(--border);
-  border-radius:var(--r-lg);
-  padding:1.75rem;
-  text-decoration:none;
-  display:flex;
-  flex-direction:column;
-  gap:.75rem;
-  transition:all .25s var(--ease-out);
-  position:relative;
-  overflow:hidden;
-}
-.domain-card:hover { transform:translateY(-4px); border-color:var(--border-bright); background:var(--bg-card-hover); }
-.domain-icon {
-  width:50px; height:50px;
-  border-radius:var(--r-md);
-  border:1px solid;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:1.4rem;
-}
-.domain-name { font-size:.975rem; font-weight:700; font-family:var(--font-sans); margin:0; }
-.domain-desc { font-size:.85rem; color:var(--text-3); line-height:1.65; flex:1; }
-.domain-arrow { font-size:1.1rem; align-self:flex-end; transition:transform .2s; }
-.domain-card:hover .domain-arrow { transform:translateX(4px); }
+.row-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.row-head h2 { margin: 0; }
+.row-link { font-weight: 600; font-size: .95rem; padding: .35rem 0; display: inline-block; }
 
-.services-layout { display:grid; grid-template-columns:1fr 1.4fr; gap:5rem; align-items:center; }
-.services-right { display:flex; flex-direction:column; gap:1rem; }
-.service-card { display:flex; align-items:flex-start; gap:1.25rem; padding:1.4rem; }
-.service-icon { font-size:1.6rem; flex-shrink:0; }
-.service-title { font-size:.975rem; font-weight:700; color:var(--text-1); margin-bottom:.35rem; font-family:var(--font-sans); }
-.service-desc  { font-size:.855rem; color:var(--text-3); line-height:1.65; }
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 
-.articles-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+.parcours { background: var(--bg-1); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.parcours-head { max-width: 640px; margin-bottom: 2.5rem; }
+.parcours-head p { color: var(--text-3); line-height: 1.75; margin-top: .75rem; }
+.timeline { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.timeline li { border-top: 2px solid var(--c); }
+.timeline a { display: flex; flex-direction: column; gap: .25rem; padding-top: .9rem; text-decoration: none; }
+.tl-year { font-size: .9rem; color: var(--c); font-weight: 600; }
+.tl-title { color: var(--text-1); font-weight: 600; line-height: 1.35; }
+.tl-company { color: var(--text-3); font-size: .88rem; }
+.timeline a:hover .tl-title { color: var(--violet-light); }
+
+.articles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 
 .cta-card {
-  background:var(--bg-1);
-  border:1px solid var(--border-bright);
-  border-radius:var(--r-xl);
-  padding:5rem 3rem;
-  position:relative;
-  overflow:hidden;
-  box-shadow:0 0 0 1px rgba(145,94,255,.1), 0 20px 80px rgba(145,94,255,.1);
+  background: var(--bg-1);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--r-xl);
+  padding: 4rem 3rem;
+  text-align: center;
 }
+.cta-card h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); max-width: 22ch; margin: 0 auto 1rem; }
+.cta-card p { color: var(--text-3); font-size: 1.05rem; margin-bottom: 2rem; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
-/* Testimonials teaser */
-.section-testimonials-teaser { padding-top: 0; }
-.teaser-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
+@media (max-width: 1024px) {
+  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.75rem; }
+  .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.teaser-label {
-  font-family: var(--font-mono);
-  font-size: .78rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin: 0;
-}
-.teaser-link {
-  font-size: .85rem;
-  color: var(--violet-light);
-  text-decoration: none;
-  transition: opacity .2s;
-}
-.teaser-link:hover { opacity: .75; }
-.teaser-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-}
-.teaser-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.teaser-quote-mark {
-  font-family: Georgia, serif;
-  font-size: 2.5rem;
-  line-height: 1;
-  color: var(--violet);
-  opacity: 0.5;
-  display: block;
-  margin-bottom: -.5rem;
-  user-select: none;
-}
-.teaser-text {
-  font-size: .875rem;
-  color: var(--text-2);
-  line-height: 1.75;
-  flex: 1;
-  margin: 0;
-}
-.teaser-author {
-  display: flex;
-  align-items: center;
-  gap: .875rem;
-  padding-top: .875rem;
-  border-top: 1px solid var(--border);
-}
-.teaser-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(145, 94, 255, 0.15);
-  border: 1px solid rgba(145, 94, 255, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: .7rem;
-  font-weight: 700;
-  font-family: var(--font-mono);
-  color: var(--violet-light);
-  flex-shrink: 0;
-  letter-spacing: .04em;
-}
-.teaser-author > div {
-  display: flex;
-  flex-direction: column;
-  gap: .15rem;
-}
-.teaser-name {
-  font-size: .85rem;
-  font-weight: 700;
-  color: var(--text-1);
-  font-family: var(--font-sans);
-}
-.teaser-role {
-  font-size: .75rem;
-  color: var(--text-3);
-}
-
-@media(max-width:1024px) {
-  .domains-grid { grid-template-columns:repeat(2,1fr); }
-  .articles-grid { grid-template-columns:repeat(2,1fr); }
-  .services-layout { grid-template-columns:1fr; gap:3rem; }
-}
-@media(max-width:640px) {
-  .domains-grid { grid-template-columns:1fr; }
-  .articles-grid { grid-template-columns:1fr; }
-  .teaser-grid { grid-template-columns:1fr; }
-  .cta-card { padding:3rem 1.5rem; }
+@media (max-width: 760px) {
+  .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects-grid, .articles-grid { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cta-card { padding: 3rem 1.5rem; }
 }
 </style>

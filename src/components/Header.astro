@@ -1,16 +1,16 @@
 ---
 const NAV = [
-  { href: '/',        label: 'Accueil' },
-  { href: '/metiers', label: 'Métiers' },
-  { href: '/blog',    label: 'Articles' },
-  { href: '/skills',  label: 'Compétences' },
-  { href: '/livres',  label: 'Livres' },
-  { href: '/about',   label: 'À propos' },
+  { href: '/realisations', label: 'Réalisations' },
+  { href: '/metiers',      label: 'Parcours' },
+  { href: '/blog',         label: 'Articles' },
+  { href: '/about',        label: 'À propos' },
 ];
 
 const currentPath = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+// /skills fait partie du Parcours, /livres de la rubrique Articles.
+const SECTION_OF: Record<string, string> = { '/skills': '/metiers', '/domaines': '/metiers', '/livres': '/blog', '/themes': '/blog', '/archives': '/blog' };
+const section = Object.entries(SECTION_OF).find(([p]) => currentPath.startsWith(p))?.[1];
+const isActive = (href: string) => section ? section === href : currentPath.startsWith(href);
 ---
 
 <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
@@ -47,7 +47,7 @@ const isActive = (href: string) =>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         CV
       </a>
-      <a href="/contact" class="btn btn-primary btn-sm">Contact</a>
+      <a href="/contact" class="btn btn-primary btn-sm">Me contacter</a>
 
       <!-- Mobile toggle -->
       <button id="mobile-toggle" class="mobile-toggle" aria-label="Menu" aria-expanded="false">
