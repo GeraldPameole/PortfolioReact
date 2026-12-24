@@ -4,113 +4,113 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const SKILL_GROUPS = [
   {
     category: 'Gestion de Projet & Méthodologies',
-    icon: '🗂️',
+    proof: "Chez KEOS Telecom depuis 2021 : 97 % de migrations réussies, −30 % de retards.",
     color: '#60a5fa',
     skills: [
-      { name: 'Pilotage de projets (cycle en V & Agile)', level: 100 },
-      { name: 'Méthodologies Scrum & Kanban',             level: 95 },
-      { name: 'Gestion des risques & des parties prenantes', level: 92 },
-      { name: 'KPIs, SLA & tableaux de bord temps réel',  level: 95 },
-      { name: 'Reporting direction & analyses prédictives', level: 90 },
+      { name: 'Pilotage de projets (cycle en V & Agile)' },
+      { name: 'Méthodologies Scrum & Kanban' },
+      { name: 'Gestion des risques & des parties prenantes' },
+      { name: 'KPIs, SLA & tableaux de bord temps réel' },
+      { name: 'Reporting direction & analyses prédictives' },
     ],
   },
   {
     category: 'Leadership & Management',
-    icon: '🎯',
+    proof: "17 mainteneurs sous-traitants pilotés chez KEOS ; équipe commerciale encadrée chez SFR de 2015 à 2018.",
     color: '#a78bfa',
     skills: [
-      { name: 'Management opérationnel (sous-traitants, équipes)', level: 95 },
-      { name: 'Coaching & mentoring',                  level: 90 },
-      { name: 'Conduite du changement',                level: 88 },
-      { name: "Interface NOC / Terrain / Direction",   level: 92 },
-      { name: 'Adaptabilité',                          level: 100 },
+      { name: 'Management opérationnel (sous-traitants, équipes)' },
+      { name: 'Coaching & mentoring' },
+      { name: 'Conduite du changement' },
+      { name: "Interface NOC / Terrain / Direction" },
+      { name: 'Adaptabilité' },
     ],
   },
   {
     category: 'Développement Web',
-    icon: '💻',
+    proof: "8 sites refondus chez Activ'Partners ; Miamove, Pianimo, Marginalia et SiteBuilder en 2026.",
     color: '#34d399',
     skills: [
-      { name: 'React / Next.js',                       level: 88 },
-      { name: 'TypeScript',                            level: 85 },
-      { name: 'JavaScript ES6+',                       level: 90 },
-      { name: 'HTML5 / CSS3 / Tailwind CSS',           level: 92 },
-      { name: 'Node.js / API REST / SQL',              level: 78 },
-      { name: 'WordPress (Elementor / Gutenberg / ACF)', level: 90 },
-      { name: 'Responsive Design',                     level: 92 },
+      { name: 'React / Next.js' },
+      { name: 'TypeScript' },
+      { name: 'JavaScript ES6+' },
+      { name: 'HTML5 / CSS3 / Tailwind CSS' },
+      { name: 'Node.js / API REST / SQL' },
+      { name: 'WordPress (Elementor / Gutenberg / ACF)' },
+      { name: 'Responsive Design' },
     ],
   },
   {
     category: 'Outils & Frameworks Modernes',
-    icon: '⚡',
+    proof: "Ce portfolio : Astro, MDX et Three.js.",
     color: '#22d3ee',
     skills: [
-      { name: 'Astro 4 (SSG / Islands)',               level: 88 },
-      { name: 'Three.js / WebGL',                      level: 78 },
-      { name: 'MDX & Content Collections',             level: 85 },
-      { name: 'ViewTransitions API',                   level: 82 },
-      { name: 'Vite / PostCSS',                        level: 80 },
-      { name: 'Tailwind plugins (typo, forms)',        level: 85 },
+      { name: 'Astro 4 (SSG / Islands)' },
+      { name: 'Three.js / WebGL' },
+      { name: 'MDX & Content Collections' },
+      { name: 'ViewTransitions API' },
+      { name: 'Vite / PostCSS' },
+      { name: 'Tailwind plugins (typo, forms)' },
     ],
   },
   {
     category: 'Architecture & Qualité',
-    icon: '🏛️',
+    proof: "Tests automatisés de bout en bout sur ce portfolio (Cypress) et sur Miamove (Playwright).",
     color: '#818cf8',
     skills: [
-      { name: 'Architecture logicielle',               level: 85 },
-      { name: 'Conception UI/UX',                      level: 80 },
-      { name: 'Industrialisation & CI/CD',             level: 75 },
-      { name: 'Tests E2E (Cypress)',                   level: 72 },
-      { name: 'Code review systématique',              level: 92 },
-      { name: 'Optimisation code & qualité',           level: 88 },
+      { name: 'Architecture logicielle' },
+      { name: 'Conception UI/UX' },
+      { name: 'Industrialisation & CI/CD' },
+      { name: 'Tests E2E (Cypress)' },
+      { name: 'Code review systématique' },
+      { name: 'Optimisation code & qualité' },
     ],
   },
   {
     category: 'SEO & Performance Web',
-    icon: '🚀',
+    proof: "Chez Activ'Partners : +40 % de visibilité dans Google en moyenne sur les sites refondus.",
     color: '#67e8f9',
     skills: [
-      { name: 'Core Web Vitals (LCP, FID, CLS)',       level: 88 },
-      { name: 'Balisage sémantique & accessibilité',   level: 85 },
-      { name: 'Yoast / Rank Math',                     level: 85 },
-      { name: 'Audit & optimisation technique',        level: 87 },
-      { name: 'Conformité RGPD',                       level: 90 },
+      { name: 'Core Web Vitals (LCP, FID, CLS)' },
+      { name: 'Balisage sémantique & accessibilité' },
+      { name: 'Yoast / Rank Math' },
+      { name: 'Audit & optimisation technique' },
+      { name: 'Conformité RGPD' },
     ],
   },
   {
     category: 'Formation & Développement des Compétences',
-    icon: '🎓',
+    proof: "Chargé de formation puis de qualité et méthodes chez SFR, de 2009 à 2015.",
     color: '#fbbf24',
     skills: [
-      { name: 'Ingénierie pédagogique',                level: 95 },
-      { name: 'Animation de formations',               level: 100 },
-      { name: 'E-learning & blended learning',         level: 85 },
-      { name: 'Code review & mentorat technique',      level: 90 },
-      { name: "Évaluation d'impact post-formation",    level: 88 },
+      { name: 'Ingénierie pédagogique' },
+      { name: 'Animation de formations' },
+      { name: 'E-learning & blended learning' },
+      { name: 'Code review & mentorat technique' },
+      { name: "Évaluation d'impact post-formation" },
     ],
   },
   {
     category: 'Développement Commercial',
-    icon: '📈',
+    proof: "Chez SFR : 110 % des objectifs sur 3 ans, churn −52 % sur un portefeuille premium.",
     color: '#f9a8d4',
     skills: [
-      { name: 'Pilotage de la performance commerciale', level: 100 },
-      { name: 'Prospection, closing, traitement objections', level: 95 },
-      { name: 'Fidélisation client & NPS',             level: 92 },
-      { name: 'Veille concurrentielle',                level: 90 },
-      { name: 'Esprit analytique',                     level: 100 },
+      { name: 'Pilotage de la performance commerciale' },
+      { name: 'Prospection, closing, traitement objections' },
+      { name: 'Fidélisation client & NPS' },
+      { name: 'Veille concurrentielle' },
+      { name: 'Esprit analytique' },
     ],
   },
   {
     category: 'Veille Technologique',
-    icon: '🔭',
+    proof: "95 articles publiés sur ce site, un par semaine.",
     color: '#f472b6',
     skills: [
-      { name: 'IA & Machine Learning',                 level: 70 },
-      { name: 'DevOps (Docker, GitHub Actions)',       level: 65 },
-      { name: 'Cloud (Vercel, AWS, Azure)',            level: 68 },
-      { name: 'Outils IA dev (Copilot, ChatGPT)',      level: 88 },
+      { name: 'IA & Machine Learning' },
+      { name: 'DevOps (Docker, GitHub Actions)' },
+      { name: 'Cloud (Vercel, AWS, Azure)' },
+      { name: 'Outils IA dev (Copilot, ChatGPT)' },
     ],
   },
 ];
@@ -162,7 +162,7 @@ const CERTS = [
 ];
 ---
 
-<BaseLayout title="Compétences" description="Compétences en gestion de projet, leadership, développement web, formation et qualité.">
+<BaseLayout title="Compétences" description="Compétences de Gérald Paméole en gestion de projet, management, développement web, formation et commercial, avec pour chacune où elle a été pratiquée.">
 
   <div class="page-hero">
     <div class="orb orb-violet" style="width:500px;height:500px;top:-150px;right:-100px;opacity:0.3;"></div>
@@ -173,39 +173,26 @@ const CERTS = [
           Stack <span class="gradient-text">technique & métier</span>
         </h1>
         <p class="reveal reveal-delay-2" style="color:var(--text-3);font-size:1.05rem;max-width:500px;margin:1rem auto 0">
-          20 ans de pratique terrain en management, développement et formation.
+          Pas de notes que je me donne moi-même : pour chaque domaine, où je l'ai pratiqué et ce que ça a donné.
         </p>
       </div>
     </div>
   </div>
 
-  <!-- Skill bars -->
+  <!-- Compétences, avec preuve -->
   <section class="section">
     <div class="container">
       <div class="skills-grid">
         {SKILL_GROUPS.map((group, gi) => (
           <div class="skill-group glass-card reveal" style={`transition-delay:${gi*0.1}s`}>
             <div class="group-header">
-              <span class="group-icon">{group.icon}</span>
+              <span class="group-dot" aria-hidden="true" style={`background:${group.color}`}></span>
               <h2 class="group-name" style={`color:${group.color}`}>{group.category}</h2>
             </div>
-            <div class="skill-list">
-              {group.skills.map(skill => (
-                <div class="skill-item">
-                  <div class="skill-row">
-                    <span class="skill-name">{skill.name}</span>
-                    <span class="skill-level" style={`color:${group.color}`}>{skill.level}%</span>
-                  </div>
-                  <div class="skill-bar-bg">
-                    <div
-                      class="skill-bar-fill"
-                      style={`width:${skill.level}%;background:${group.color}`}
-                      data-width={skill.level}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ul class="skill-chips">
+              {group.skills.map(skill => <li>{skill.name}</li>)}
+            </ul>
+            <p class="group-proof"><strong>Preuve :</strong> {group.proof}</p>
           </div>
         ))}
       </div>
@@ -277,7 +264,7 @@ const CERTS = [
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
-.skill-group { padding: 2rem; }
+.skill-group { padding: 2rem; display: flex; flex-direction: column; }
 .group-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
 .group-icon { font-size: 1.6rem; }
 .group-name { font-size: 1rem; font-weight: 700; font-family: var(--font-sans); margin: 0; }
@@ -348,6 +335,11 @@ const CERTS = [
 }
 
 @media(max-width:900px) { .skills-grid { grid-template-columns: 1fr; } }
+.group-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.skill-chips { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.skill-chips li { font-size: .9rem; color: var(--text-2); border: 1px solid var(--border); border-radius: var(--r-full); padding: .3rem .8rem; }
+.group-proof { margin: auto 0 0; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--text-3); font-size: .92rem; line-height: 1.6; }
+.group-proof strong { color: var(--text-1); font-weight: 600; }
 </style>
 
 <script is:inline>

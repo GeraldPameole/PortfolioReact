@@ -210,3 +210,11 @@ export function getDomainConfig(domain: string) {
     technologies: [],
   };
 }
+
+// Libellé lisible d'un domaine, en français et sans majuscules à chaque mot :
+// "qualite-process" → "Qualité & process".
+export function domainLabel(domain: string | undefined | null): string {
+  if (!domain) return 'Article';
+  const name = getDomainConfig(domain).name;
+  return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+}

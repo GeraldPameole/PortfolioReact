@@ -1,5 +1,5 @@
 ---
-title: "Agile en Pratique : Sprint Planning, Backlog et Rétrospectives qui Servent Vraiment"
+title: "Agile en pratique : sprint planning, backlog et rétrospectives qui servent vraiment"
 description: "Les meilleures pratiques Agile terrain — sprint planning efficace en 2h, backlog refinement utile, rétrospective en 45 min, et indicateurs qui disent quelque chose."
 publishDate: "2025-12-17"
 type: article

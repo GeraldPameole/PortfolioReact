@@ -1,5 +1,5 @@
 ---
-title: "Bien-être au Travail Sans Bullshit : Ce qui Compte Vraiment"
+title: "Bien-être au travail sans bullshit : ce qui compte vraiment"
 description: "Bien-être structurel contre bien-être cosmétique, indicateurs réels à suivre, et rôle concret du manager direct — sans baby-foot ni programme de yoga obligatoire."
 publishDate: "2026-07-07"
 type: article

@@ -1,5 +1,5 @@
 ---
-title: "Plan de Formation Commerciale sur 12 Mois : Structurer, Mesurer, Progresser"
+title: "Plan de formation commerciale sur 12 mois : structurer, mesurer, progresser"
 description: "Comment construire un plan de formation commerciale annuel efficace — alternance théorie et terrain, suivi des KPIs, et impact mesurable sur la performance des équipes."
 publishDate: "2026-07-29"
 type: article

@@ -1,4 +1,5 @@
 ---
+import { domainLabel } from '../config/domains';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
@@ -34,7 +35,7 @@ const DOMAINS = [...new Set(articles.map((a: any) => a.data.domain).filter(Boole
       <button class="filter-btn active" data-filter="all">Tous ({articles.length})</button>
       {DOMAINS.map(d => (
         <button class="filter-btn" data-filter={d}>
-          {d.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}
+          {domainLabel(d)}
         </button>
       ))}
     </div>

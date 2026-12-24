@@ -1,5 +1,5 @@
 ---
-title: "Gérer les Risques Projet Sans Bureaucratie : Ce qui Marche Vraiment"
+title: "Gérer les risques projet sans bureaucratie : ce qui marche vraiment"
 description: "Comment identifier les vrais risques projet, tenir un registre opérationnel, appliquer les 4 stratégies de réponse, et faire des revues mensuelles utiles — sans paperasse inutile."
 publishDate: "2026-12-02"
 type: article

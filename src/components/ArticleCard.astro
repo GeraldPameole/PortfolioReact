@@ -1,4 +1,5 @@
 ---
+import { domainLabel } from '../config/domains';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -38,7 +39,7 @@ const accent = DOMAIN_COLOR[domain] ?? 'var(--violet-light)';
   <div class="card-body">
     <div class="card-meta">
       <span class="card-domain" style={`color:${accent}`}>
-        {(domain ?? 'article').replace(/-/g,' ').replace(/\b\w/g,(c: string)=>c.toUpperCase())}
+        {domainLabel(domain)}
       </span>
       <span class="card-sep">·</span>
       <span class="card-time">{readTime} min</span>
@@ -96,7 +97,6 @@ const accent = DOMAIN_COLOR[domain] ?? 'var(--violet-light)';
 }
 .card-domain {
   font-weight:600;
-  text-transform:uppercase;
   letter-spacing:.06em;
   font-size:.7rem;
 }

@@ -1,18 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { REALISATIONS } from '../config/realisations';
 
 // Téléphone et adresse postale retirés du tracking public (cv.astro)
 // pour limiter l'exposition de données personnelles. Pour un CV
 // complet avec coordonnées, contacter via le formulaire /contact.
 const PROFIL = {
-  nom: 'GERALD',
-  prenom: 'PAMEOLE',
-  titre: "CHEF DE PROJET PILOTAGE D'ACTIVITÉ & EXCELLENCE OPÉRATIONNELLE",
+  nom: 'Gérald',
+  prenom: 'Paméole',
+  titre: "Chef de projet pilotage d'activité & développeur web",
   mel: 'gerald.pameole@gmail.com',
-  www: 'https://lescarnetsdup.vercel.app/',
+  www: 'https://geraldpameole.vercel.app/',
 };
 
-const APROPOS = `Chef de projet tech avec 20 ans d'expérience alliant pilotage opérationnel, développement full-stack et excellence commerciale. Spécialisé en transformation digitale, gestion de projets télécoms complexes et optimisation de la performance.`;
+const APROPOS = `Je pilote des projets et je sais les coder. 20 ans d'expérience entre le terrain télécom, la formation, le commercial et le développement web. En 2026, j'ai conçu et développé quatre applis, de l'idée à la mise en ligne.`;
 
 const EXPERIENCES = [
   {
@@ -152,7 +153,7 @@ const COMPETENCES = [
 
 <BaseLayout
   title="CV"
-  description="CV de Gérald Paméole — Chef de projet Pilotage d'Activité & excellence opérationnelle. 20 ans d'expérience en télécom, développement web et management commercial."
+  description="CV de Gérald Paméole — chef de projet qui sait coder. 20 ans en télécom, formation, commercial et développement web, et quatre applis conçues en 2026."
 >
   <section class="cv-page">
     <div class="cv-actions container">
@@ -208,6 +209,16 @@ const COMPETENCES = [
       <section class="cv-section">
         <h2 class="cv-section-title">À PROPOS</h2>
         <p class="cv-about">{APROPOS}</p>
+      </section>
+
+      <!-- Réalisations 2026 -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">RÉALISATIONS 2026</h2>
+        <ul class="cv-missions">
+          {REALISATIONS.map((r) => (
+            <li><strong>{r.name} ({r.tagline.toLowerCase()}) :</strong> {r.description} <span class="cv-sep">/</span> {r.stack.join(', ')}{r.url ? <> <span class="cv-sep">/</span> <a href={r.url}>{r.url.replace(/^https:\/\//, '').replace(/\/.*$/, '')}</a></> : ' / en développement'}</li>
+          ))}
+        </ul>
       </section>
 
       <!-- Expériences -->

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Projet
 
-Portfolio + blog de Gérald Paméole — **Astro 4 en build statique** (pas d'adaptateur SSR), déployé sur `geraldpameole.fr`. Intégrations : Tailwind, MDX, React, RSS, sitemap.
+Portfolio + blog de Gérald Paméole — **Astro 4 en build statique** (pas d'adaptateur SSR), déployé sur `https://geraldpameole.vercel.app` (Vercel, à chaque push sur `main`). Intégrations : Tailwind, MDX, React, RSS, sitemap.
 
 Le contenu et l'UI sont **en français** — rédige commentaires, textes et messages de commit en français.
 

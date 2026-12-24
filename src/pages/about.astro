@@ -16,46 +16,22 @@ const TIMELINE = [
   { period: 'Juin 2009 – Juin 2012',    role: 'Chargé de Formation (Offshore & Accompagnement)',        company: 'SFR',            domain: 'Formation & pédagogie', color: '#fbbf24', icon: '🎓' },
 ];
 
-const TESTIMONIALS = [
-  {
-    quote: "Gérald a pris en charge la coordination de nos équipes terrain sur un projet de migration FTTB particulièrement tendu. Sa capacité à anticiper les blocages et à maintenir une communication fluide avec les sous-traitants nous a permis d'atteindre nos objectifs de délai malgré les imprévus. Un chef de projet dont on sait qu'il ne lâchera pas le fil.",
-    name: "Marc Chevallier",
-    role: "Directeur des Opérations Réseau",
-    company: "KEOS TELECOM",
-    avatar: "MC",
-  },
-  {
-    quote: "Gérald a livré notre refonte front-end en React avec une rigueur que je n'avais pas souvent vue côté agence. Le temps de chargement a été divisé par deux, et le code est resté maintenable bien après sa mission. Il sait aussi expliquer ses choix techniques à des interlocuteurs non-développeurs, ce qui est précieux.",
-    name: "Sophie Leroux",
-    role: "Responsable Produit Digital",
-    company: "ACTIV PARTNERS",
-    avatar: "SL",
-  },
-  {
-    quote: "En deux ans sous la direction de Gérald, notre équipe commerciale a atteint des résultats qu'on n'espérait plus. Ce n'est pas un manager qui donne des ordres — il donne du sens. Les entretiens de coaching mensuels étaient concrets, individualisés, et on sentait vraiment qu'il investissait dans nos progressions.",
-    name: "Karim Bensalem",
-    role: "Chargé de clientèle",
-    company: "SFR",
-    avatar: "KB",
-  },
-  {
-    quote: "La formation que Gérald a animée sur les méthodes qualité était l'une des rares où l'on ressort avec des outils directement applicables le lendemain matin. Il adapte le niveau, pose les bonnes questions et sait rendre concret ce qui semblait abstrait. Un pédagogue authentique.",
-    name: "Isabelle Fontaine",
-    role: "Chargée de mission RH",
-    company: "SFR",
-    avatar: "IF",
-  },
-];
-
+// Chaque principe est illustré par un fait tiré du parcours (CV, pages métiers).
 const VALS = [
-  { icon: '🎯', title: 'Excellence opérationnelle', desc: 'Chaque projet mérite une exécution rigoureuse, des indicateurs clairs et une livraison dans les délais.' },
-  { icon: '🤝', title: 'Collaboration authentique',  desc: 'Les meilleurs résultats naissent de la confiance, de la transparence et de l\'intelligence collective.' },
-  { icon: '📈', title: 'Amélioration continue',      desc: 'Ne jamais se satisfaire du statu quo — chaque process peut être optimisé, chaque équipe peut progresser.' },
-  { icon: '💡', title: 'Curiosité permanente',       desc: 'La tech, le management et la pédagogie évoluent vite. Rester à la pointe est une responsabilité professionnelle.' },
+  { icon: 'chart', title: 'Rendre les résultats visibles', desc: 'Chez KEOS Telecom, 15 indicateurs suivis en temps réel et 98,7 % de disponibilité maintenue sur un réseau critique.' },
+  { icon: 'users', title: 'Faire travailler ensemble',     desc: '17 mainteneurs sous-traitants pilotés au quotidien, entre la supervision réseau, le terrain et la direction.' },
+  { icon: 'trend', title: 'Améliorer sans relâche',        desc: '−40 % de pannes récurrentes en 12 mois, en automatisant les tests et en formant les équipes terrain.' },
+  { icon: 'book',  title: 'Apprendre et transmettre',      desc: 'Des centaines de collaborateurs formés chez SFR. En 2026, quatre applis construites de A à Z pour rester à jour.' },
 ];
+const ICON_PATHS: Record<string, string> = {
+  chart: 'M3 3v18h18M7 15l4-4 3 3 5-6',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+  trend: 'M23 18l-9.5-9.5-5 5L1 6M17 18h6v-6',
+  book:  'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+};
 ---
 
-<BaseLayout title="À propos" description="Gérald Paméole — Chef de projet Pilotage d'Activité, expert en digitalisation et développeur web avec 20 ans d'expérience.">
+<BaseLayout title="À propos" description="Gérald Paméole — je pilote des projets et je sais les coder. 20 ans entre télécom, formation, commercial et développement web.">
 
   <!-- Hero -->
   <div class="about-hero">
@@ -70,10 +46,10 @@ const VALS = [
             Bonjour, je suis<br/><span class="gradient-text">Gérald Paméole</span>
           </h1>
           <p class="hero-tagline reveal reveal-delay-2">
-            Chef de projet Pilotage d'Activité · Expert en digitalisation · Développeur web · Qualité &amp; méthodes · Formateur · Relation client premium
+            Je pilote des projets. Et je sais les coder.
           </p>
           <p class="reveal reveal-delay-3" style="color:var(--text-3);font-size:1.05rem;line-height:1.85;max-width:560px">
-            <strong style="color:var(--text-1)">Vingt ans. Six métiers. Une signature.</strong><br/>
+            <strong style="color:var(--text-1)">Vingt ans, six métiers, un même fil.</strong><br/>
             J'ai démarré sur le terrain de la relation client premium chez SFR, fait grimper des objectifs commerciaux,
             structuré des méthodes qualité, formé des centaines de collaborateurs, bâti des plateformes React,
             piloté des infrastructures télécoms critiques — toujours avec la même obsession : faire dialoguer
@@ -83,7 +59,7 @@ const VALS = [
           </p>
           <div class="hero-ctas reveal reveal-delay-4">
             <a href="/contact" class="btn btn-primary">Me contacter</a>
-            <a href="/metiers" class="btn btn-secondary">Voir mes métiers</a>
+            <a href="/metiers" class="btn btn-secondary">Voir mon parcours</a>
           </div>
         </div>
 
@@ -120,7 +96,7 @@ const VALS = [
       <div class="timeline">
         {TIMELINE.map((t, i) => (
           <div class="timeline-item reveal" style={`transition-delay:${i*0.1}s`}>
-            <div class="timeline-icon" style={`background:${t.color}18;border-color:${t.color}40`}>{t.icon}</div>
+            <div class="timeline-icon" aria-hidden="true" style={`background:${t.color}18;border-color:${t.color}40`}><span class="timeline-dot" style={`background:${t.color}`}></span></div>
             <div class="timeline-line" style={`background:${t.color}30`}></div>
             <div class="timeline-content glass-card">
               <span class="timeline-period" style={`color:${t.color}`}>{t.period}</span>
@@ -136,44 +112,17 @@ const VALS = [
 
   <div class="divider-glow container"></div>
 
-  <!-- Témoignages -->
-  <section class="section" id="temoignages">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label reveal">Témoignages</span>
-        <h2 class="reveal reveal-delay-1">Ce qu'ils <span class="gradient-text">en disent</span></h2>
-      </div>
-      <div class="testimonials-grid">
-        {TESTIMONIALS.map((t, i) => (
-          <div class="testimonial-card glass-card reveal" style={`transition-delay:${i*0.1}s`}>
-            <div class="testimonial-quote-mark">"</div>
-            <p class="testimonial-text">{t.quote}</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar" aria-hidden="true">{t.avatar}</div>
-              <div class="testimonial-meta">
-                <span class="testimonial-name">{t.name}</span>
-                <span class="testimonial-role">{t.role} · {t.company}</span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <div class="divider-glow container"></div>
-
   <!-- Valeurs -->
   <section class="section">
     <div class="container">
       <div class="section-header">
         <span class="section-label reveal">Valeurs</span>
-        <h2 class="reveal reveal-delay-1">Ce qui guide <span class="gradient-text">mon travail</span></h2>
+        <h2 class="reveal reveal-delay-1">Ce qui guide <span class="gradient-text">mon travail</span>, preuves à l’appui</h2>
       </div>
       <div class="vals-grid">
         {VALS.map((v, i) => (
           <div class="val-card glass-card reveal" style={`transition-delay:${i*0.1}s`}>
-            <span class="val-icon">{v.icon}</span>
+            <span class="val-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={ICON_PATHS[v.icon]} /></svg></span>
             <h3 class="val-title">{v.title}</h3>
             <p class="val-desc">{v.desc}</p>
           </div>
@@ -188,7 +137,6 @@ const VALS = [
   <section class="section" style="padding-bottom:7rem">
     <div class="container container-sm">
       <div class="contact-cta glass-card reveal" style="text-align:center;padding:4rem 3rem">
-        <span class="section-label" style="display:inline-block;margin-bottom:1.5rem">Contact</span>
         <h2 style="font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:1rem">
           Vous avez un projet ?<br/><span class="gradient-text">Parlons-en.</span>
         </h2>
@@ -222,10 +170,10 @@ const VALS = [
   z-index: 1;
 }
 .hero-tagline {
-  font-family: var(--font-mono);
-  font-size: .85rem;
-  color: var(--violet-light);
-  letter-spacing: .06em;
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-1);
   margin: .75rem 0 1.25rem;
 }
 .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
@@ -298,7 +246,8 @@ const VALS = [
 /* Values */
 .vals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 .val-card { padding: 2rem; display: flex; flex-direction: column; gap: .75rem; }
-.val-icon  { font-size: 1.8rem; }
+.val-icon  { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; color: var(--violet-light); background: rgba(145,94,255,.1); border: 1px solid rgba(145,94,255,.25); }
+.timeline-dot { width: 10px; height: 10px; border-radius: 50%; display: block; }
 .val-title { font-size: 1rem; font-weight: 700; color: var(--text-1); font-family: var(--font-sans); }
 .val-desc  { font-size: .875rem; color: var(--text-3); line-height: 1.7; }
 
