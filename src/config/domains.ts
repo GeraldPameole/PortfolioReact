@@ -33,7 +33,7 @@ export const DOMAINS_CONFIG = {
     color: "yellow",
     colorClass: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300",
     description: "Formation professionnelle, développement des compétences, e-learning et mentorat.",
-    impact: "200+ formés • 95% réussite • +45% performance",
+    impact: "500+ formés • 95% réussite • +45% performance",
     technologies: ["Moodle", "Zoom", "Teams", "Kahoot", "Articulate"],
   },
   "developpement-commercial": {
