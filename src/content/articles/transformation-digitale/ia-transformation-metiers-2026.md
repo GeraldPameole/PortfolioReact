@@ -1,6 +1,6 @@
 ---
 title: "IA et métiers en 2026 : les tâches changent avant les emplois"
-description: "Ce que disent les études de l'automne 2026 (France Travail, OCDE, Goldman Sachs) sur l'IA au travail : peu de licenciements, moins d'embauches de débutants, et des métiers qui se recomposent tâche par tâche."
+description: "Ce que disent les études de l'automne 2026 (France Travail, OCDE, Goldman Sachs) sur l'IA au travail : un usage répandu mais superficiel, peu de licenciements, moins d'embauches de débutants."
 publishDate: "2026-12-25"
 type: article
 domain: transformation-digitale
@@ -35,6 +35,12 @@ Il faut lire ces chiffres pour ce qu'ils sont : des anticipations d'employeurs, 
 L'OCDE (Organisation de coopération et de développement économiques) a interrogé plus de 8 000 employeurs et 22 000 salariés dans 14 pays. Son constat, publié le 1er décembre : **l'IA n'a pas été jusqu'ici un moteur important de pertes d'emplois**. Environ 1 % des employeurs qui utilisent l'IA disent qu'elle a joué un rôle majeur dans une réduction d'effectifs, et les entreprises qui l'adoptent sont plus nombreuses à recruter qu'à réduire.
 
 Mais l'OCDE pointe une fragilité : quand des suppressions liées à l'IA ont lieu, elles touchent d'abord **les débutants et les moins qualifiés**. Parmi les employeurs concernés, 47 % disent que les salariés en début de carrière ont été plus touchés que les plus expérimentés.
+
+### Un usage répandu, mais encore superficiel
+
+Un second rapport de l'OCDE, publié le 11 décembre et repris notamment par *Les Echos*, éclaire ce paradoxe. L'enquête, menée par Ipsos auprès de plus de 71 600 adultes dans 62 pays, montre que **60 à 75 % des adultes utilisent l'IA générative** dans la plupart des pays de l'OCDE. Au travail, le tableau change : **6 % seulement s'en servent chaque jour**, et environ **20 % des salariés l'utilisent pour leurs tâches principales**.
+
+L'OCDE résume : une adoption « répandue », mais « superficielle ». On teste l'IA pour reformuler un e-mail ou résumer un document, rarement pour transformer le cœur du travail. Parmi les principaux freins cités figurent la confidentialité des données et les risques de biais. C'est l'une des raisons pour lesquelles les effets sur l'emploi restent limités : l'IA est encore à la périphérie des métiers.
 
 ### Aux États-Unis : l'IA freine les embauches plus qu'elle ne licencie
 
@@ -80,13 +86,14 @@ En France, l'adoption reste très inégale selon la taille de l'entreprise, et l
 
 ### Pour les entreprises
 
+- **Passer de l'usage individuel à l'intégration.** Tant que l'IA reste un outil que chacun utilise dans son coin, les gains restent faibles et invisibles. C'est en l'intégrant aux processus, avec des règles claires sur les données, qu'elle change réellement le travail.
 - **Former avant de déployer.** L'écart entre l'adoption et les compétences est le principal risque relevé par les études françaises.
 - **Associer les équipes.** Les salariés connaissent mieux que quiconque les tâches qui gagneraient à être automatisées, et celles qui ne doivent surtout pas l'être.
 - **Mesurer.** Temps gagné, erreurs évitées, satisfaction : sans indicateurs, impossible de savoir si l'IA améliore le travail ou le complique.
 
 ## Ce qu'il faut retenir
 
-En 2026, l'IA ne provoque pas la vague de suppressions d'emplois annoncée. Elle fait quelque chose de plus discret : elle recompose les métiers de l'intérieur et elle ralentit l'entrée des débutants. Les tâches changent avant les emplois.
+En 2026, l'IA ne provoque pas la vague de suppressions d'emplois annoncée. Presque tout le monde l'a essayée, mais peu l'ont vraiment intégrée à leur travail. Elle fait pourtant déjà quelque chose de plus discret : elle recompose les métiers de l'intérieur et elle ralentit l'entrée des débutants. Les tâches changent avant les emplois.
 
 C'est une bonne nouvelle, à une condition : utiliser ce temps pour former, réorganiser et garder des portes d'entrée ouvertes. Les entreprises qui y parviendront auront des équipes plus efficaces. Les autres auront surtout des outils de plus.
 
@@ -96,6 +103,7 @@ C'est une bonne nouvelle, à une condition : utiliser ce temps pour former, réo
 
 - France Travail, Observatoire : [« IA : comment vont évoluer les métiers d'ici 5 ans ? 16 000 employeurs répondent »](https://www.francetravail.fr/actualites/le-dossier/les-metiers-de-demain/ia-evolution-metiers-5-ans.html) et [l'infographie de l'étude](https://www.francetravail.org/accueil/actualites/infographies/2026/l-impact-de-l-ia-a-5-ans-sur-les-metiers-la-vision-des-employeurs.html?type=article), novembre 2026.
 - OCDE : [*The employment impact of AI*](https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html), 1er décembre 2026.
+- OCDE : [*AI adoption is widespread but still shallow*](https://www.oecd.org/en/publications/ai-adoption-is-widespread-but-still-shallow_ab2795bf-en.html), 11 décembre 2026, présenté par *Les Echos* : [« L'usage de l'intelligence artificielle dans le monde du travail reste encore limité et superficiel »](https://www.lesechos.fr/monde/enjeux-internationaux/lusage-de-lintelligence-artificielle-dans-le-monde-du-travail-reste-encore-limite-et-superficiel-2267553).
 - Axios : [« What the low unemployment rate masks about AI's job market impact »](https://www.axios.com/2026/12/22/ai-jobs-layoffs-unemployment-labor), 22 décembre 2026 (estimations de Goldman Sachs).
 - Revelio Labs : [AI Labor Market Tracker](https://reveliolabs.com/ai-labor-market-tracker/us/september-2026), octobre 2026.
 - Yale Budget Lab : [Tracking the Impact of AI on the Labor Market](https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market), mise à jour de décembre 2026.
