@@ -286,12 +286,29 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
    sur certains rendus (artefacts GPU Mac Retina, triple H1 "Six metiers"
    capture utilisateur 2026-06-12 09:33). Sans cette transition, les elements
    sont immediatement visibles - meme rendu fonctionnel, zero risque visuel. */
+/* RÉACTIVÉ le 2026-12-25, mais SEULEMENT sur les cartes des listes (articles,
+   livres, métiers, compétences…) : les titres et blocs de texte n'ont plus la
+   classe .reveal (c'est sur eux qu'apparaissaient les artefacts). Déplacement
+   réduit à 12 px, opacité + transform seulement, et uniquement si JavaScript
+   tourne (classe .js posée dans <head>) : sans JS, tout reste visible. */
 .reveal { opacity: 1; transform: none; }
-.reveal.visible { opacity: 1; transform: none; }
-.reveal-delay-1, .reveal-delay-2, .reveal-delay-3, .reveal-delay-4 { transition-delay: 0s; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { transition: opacity .5s ease, transform .5s var(--ease-out); }
+  .js .reveal:not(.visible) { opacity: 0; transform: translateY(12px); }
+}
 
 /* Si on veut re-activer l'effet a l'avenir, le sortir d'un `@media (hover:hover)
    and (prefers-reduced-motion: no-preference)` et tester sur Mac Retina d'abord. */
+
+/* ── Transitions entre les pages (navigateur, sans routeur JavaScript) ─────
+   Fondu court entre deux pages ; les éléments qui portent le même
+   view-transition-name (titre d'article, couverture de livre, illustration
+   de métier, capture de réalisation) glissent de la liste vers leur page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+  ::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+}
 
 /* ── Scrollbar ────────────────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }

@@ -40,7 +40,7 @@ const accentStyle = `--accent:${accent.color};--accent-rgb:${accent.rgb}`;
     <div class="orb project-orb project-orb-bl" style="width:380px;height:380px;bottom:-140px;left:-100px"></div>
 
     {img && (
-      <div class="hero-image-wrap">
+      <div class="hero-image-wrap" style={`view-transition-name:${'vt-' + String('job-' + Astro.params.slug).replace(/[^a-zA-Z0-9-]/g, '-')}`}>
         <img src={img} alt={img_alt ?? title} class="hero-image" width="800" height="500" fetchpriority="high" decoding="async" />
         <div class="hero-image-overlay"></div>
       </div>

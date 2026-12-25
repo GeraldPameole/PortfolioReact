@@ -4,17 +4,21 @@ interface Props { project: Realisation; detailed?: boolean }
 const { project: p, detailed = false } = Astro.props;
 ---
 
-<article class={`pc ${detailed ? 'pc-detailed' : ''}`} id={detailed ? p.slug : undefined}>
-  <div class="pc-visual" style={`background:${p.bg};color:${p.fg}`}>
+<article class={`pc ${detailed ? 'pc-detailed' : ''}`} id={detailed ? p.slug : undefined} style={`--pc-accent:${p.bg}`}>
+  <div class="pc-visual" style={`background:${p.bg};color:${p.fg};view-transition-name:rz-${p.slug}`}>
     {p.image
       ? (p.imageShape === 'desktop'
-          ? <img class="pc-shot-desktop" src={p.image} alt={`${p.name} sur ordinateur`} width="1280" height="800" loading="lazy" decoding="async" />
-          : <img src={p.image} alt={`Écran d'accueil de ${p.name} sur téléphone`} width="300" height="600" loading="lazy" decoding="async" />)
+          ? <img class="pc-shot pc-shot-desktop" src={p.image} alt={`${p.name} sur ordinateur`} width="1280" height="800" loading="lazy" decoding="async" />
+          : (detailed && p.scrollImage
+              ? <img class="pc-shot pc-shot-tall" src={p.scrollImage} alt={`Page d'accueil de ${p.name} sur téléphone`} width="600" height="3000" loading="lazy" decoding="async" />
+              : <img class="pc-shot" src={p.image} alt={`Écran d'accueil de ${p.name} sur téléphone`} width="300" height="600" loading="lazy" decoding="async" />))
       : <span class="pc-wordmark">{p.name}</span>}
   </div>
   <div class="pc-body">
     <div class="pc-head">
-      <h3 class="pc-title">{p.name} <span class="pc-tag">· {p.tagline}</span></h3>
+      {detailed
+        ? <h2 class="pc-title">{p.name} <span class="pc-tag">· {p.tagline}</span></h2>
+        : <h3 class="pc-title">{p.name} <span class="pc-tag">· {p.tagline}</span></h3>}
       {p.url
         ? <span class="pc-status pc-live">En ligne</span>
         : <span class="pc-status">En développement</span>}
@@ -26,7 +30,7 @@ const { project: p, detailed = false } = Astro.props;
       </ul>
     )}
     {detailed && p.caseStudy && (
-      <dl class="pc-case">
+      <dl class="pc-case" data-case>
         <div><dt>Le problème</dt><dd>{p.caseStudy.probleme}</dd></div>
         <div><dt>Mes choix</dt><dd>{p.caseStudy.choix}</dd></div>
         <div><dt>Ce que ça donne</dt><dd>{p.caseStudy.resultat}</dd></div>
@@ -94,4 +98,84 @@ const { project: p, detailed = false } = Astro.props;
 .pc-link { font-weight: 600; font-size: .95rem; padding: .35rem 0; }
 .pc-link-quiet { color: var(--text-2); }
 .pc-detailed .pc-visual { height: 280px; }
+
+/* ── Animations (seulement si l'utilisateur n'a pas demandé à les réduire) ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 4. Survol / focus clavier : la carte se soulève, la bordure prend la couleur de l'appli */
+  .pc { transition: transform .25s var(--ease-out), border-color .25s ease, box-shadow .25s ease; }
+  .pc:hover, .pc:focus-within {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--pc-accent) 70%, transparent);
+    box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  }
+  .pc-link { display: inline-block; transition: transform .2s var(--ease-out); }
+  .pc-link:hover, .pc-link:focus-visible { transform: translateX(3px); }
+
+  /* 1. La capture défile dans son cadre, comme si on faisait défiler l'appli.
+        Visible dans le cadre : hauteur du cadre moins la marge du haut (28 px). */
+  .pc-shot { transition: transform .9s var(--ease-out); will-change: transform; }
+  .pc-detailed:hover .pc-shot-tall, .pc-detailed:focus-within .pc-shot-tall {
+    transform: translateY(calc(-100% + 252px));
+    transition: transform 7s cubic-bezier(.45,0,.4,1) .15s;
+  }
+  .pc-detailed:hover .pc-shot-desktop, .pc-detailed:focus-within .pc-shot-desktop {
+    transform: translateY(calc(-100% + 252px));
+    transition: transform 3s cubic-bezier(.45,0,.4,1) .15s;
+  }
+  /* Écrans tactiles (pas de survol) : un seul passage quand la carte arrive à l'écran */
+  .pc-detailed.pc-play .pc-shot-tall { animation: pc-scroll-tall 9s cubic-bezier(.45,0,.4,1) .3s 1 both; }
+  .pc-detailed.pc-play .pc-shot-desktop { animation: pc-scroll-desk 5s cubic-bezier(.45,0,.4,1) .3s 1 both; }
+  @keyframes pc-scroll-tall { 0%,8% { transform: none } 62%,72% { transform: translateY(calc(-100% + 252px)) } 100% { transform: none } }
+  @keyframes pc-scroll-desk { 0%,10% { transform: none } 55%,70% { transform: translateY(calc(-100% + 252px)) } 100% { transform: none } }
+
+  /* 2. Étude de cas en trois temps : la ligne se trace, puis les trois étapes apparaissent */
+  .pc-case.pc-case-ready { border-left-color: transparent; position: relative; }
+  .pc-case.pc-case-ready::before {
+    content: ''; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px;
+    background: rgba(var(--accent-rgb), .55); transform: scaleY(0); transform-origin: top;
+    transition: transform .9s var(--ease-out);
+  }
+  .pc-case.pc-case-ready > div { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s var(--ease-out); }
+  .pc-case.pc-case-in::before { transform: scaleY(1); }
+  .pc-case.pc-case-in > div { opacity: 1; transform: none; }
+  .pc-case.pc-case-in > div:nth-child(1) { transition-delay: .15s; }
+  .pc-case.pc-case-in > div:nth-child(2) { transition-delay: .45s; }
+  .pc-case.pc-case-in > div:nth-child(3) { transition-delay: .75s; }
+
+  /* 3. « En ligne » : un voyant qui respire lentement, comme un service actif */
+  .pc-live::before { animation: pc-breathe 2.8s ease-in-out infinite; }
+  @keyframes pc-breathe { 0%,100% { box-shadow: 0 0 0 0 rgba(0,245,160,.55); } 50% { box-shadow: 0 0 0 4px rgba(0,245,160,0); } }
+}
+.pc-live { display: inline-flex; align-items: center; gap: .4rem; }
+.pc-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 </style>
+
+<script>
+  // Étude de cas : déclenchée une seule fois quand elle arrive à l'écran.
+  // Écrans tactiles : la capture défile une fois quand la carte est bien visible.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const cases = document.querySelectorAll<HTMLElement>('[data-case]');
+    const caseIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('pc-case-in');
+      caseIO.unobserve(e.target);
+    }), { threshold: 0.35 });
+    cases.forEach((el) => {
+      // N'est masquée qu'à partir d'ici : sans JavaScript, tout reste lisible.
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+      el.classList.add('pc-case-ready');
+      caseIO.observe(el);
+    });
+
+    if (window.matchMedia('(hover: none)').matches) {
+      // On observe le cadre de la capture (la carte entière est plus haute que l'écran)
+      const playIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.closest('.pc-detailed')?.classList.add('pc-play');
+        playIO.unobserve(e.target);
+      }), { threshold: 0.9 });
+      document.querySelectorAll('.pc-detailed .pc-shot').forEach((img) => playIO.observe(img.closest('.pc-visual')!));
+    }
+  }
+</script>

@@ -134,7 +134,7 @@ const shareEmail    = `mailto:?subject=${encodedTitle}&body=${encodedUrl}`;
         <time class="meta-item">{date}</time>
       </div>
 
-      <h1 class="hero-title">{article.data.title}</h1>
+      <h1 class="hero-title" style={`view-transition-name:${'vt-' + String(article.slug).replace(/[^a-zA-Z0-9-]/g, '-')}`}>{article.data.title}</h1>
       {article.data.description && (
         <p class="hero-desc">{article.data.description}</p>
       )}

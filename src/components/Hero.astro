@@ -14,21 +14,21 @@ const { showCanvas = true } = Astro.props;
   <div class="hero-scrim" aria-hidden="true"></div>
 
   <div class="hero-content">
-    <div class="hero-tag reveal">
+    <div class="hero-tag">
       <span class="tag-dot"></span>
       Disponible pour de nouveaux projets
     </div>
 
-    <h1 class="hero-title reveal reveal-delay-1">
+    <h1 class="hero-title">
       <span class="name-line">Gérald Paméole</span>
-      <span class="title-line">Je pilote des projets. Et je sais les coder.</span>
+      <span class="title-line">Je pilote des projets. <span class="type-line" data-type>Et je sais les coder.</span></span>
     </h1>
 
-    <p class="hero-desc reveal reveal-delay-2">
+    <p class="hero-desc">
       Vingt ans entre le terrain télécom, la formation et le développement web. Je fais travailler ensemble ceux qui décident, ceux qui construisent et ceux qui utilisent.
     </p>
 
-    <div class="hero-actions reveal reveal-delay-3">
+    <div class="hero-actions">
       <a href="/realisations" class="btn btn-primary">Voir mes réalisations</a>
       <a href="/cv?print=1" class="btn btn-secondary">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -92,6 +92,15 @@ const { showCanvas = true } = Astro.props;
 }
 .name-line  { color: var(--violet-light, #c4b5fd); display: block; font-size: 1.15rem; font-weight: 600; letter-spacing: 0; }
 .title-line { color: var(--text-1); display: block; font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1.05; }
+/* « Et je sais les coder. » s'écrit une fois au chargement, curseur de terminal.
+   Les lettres gardent leur place (opacité seule) : aucun décalage de mise en page. */
+.type-line :global(.tc) { opacity: 0; }
+.type-line :global(.tc.on) { opacity: 1; }
+:global(.type-cursor) {
+  display: inline-block; width: .08em; height: .9em; margin-left: .06em; vertical-align: -.08em;
+  background: var(--cyan); animation: blink 1s step-end 3 forwards;
+}
+:global(.type-cursor.done) { opacity: 0; transition: opacity .4s ease; }
 .hero-desc {
   font-size: 1.15rem;
   color: var(--text-3);
@@ -133,5 +142,24 @@ const { showCanvas = true } = Astro.props;
     document.addEventListener('astro:page-load', init);
     if (document.readyState !== 'loading') init();
     else document.addEventListener('DOMContentLoaded', init);
+  })();
+
+  // Écriture de « Et je sais les coder. » (une seule fois, coupée si mouvement réduit)
+  (function () {
+    const el = document.querySelector('[data-type]');
+    if (!el || el.dataset.typed || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.dataset.typed = '1';
+    const text = el.textContent;
+    const chars = [...text].map((c) => '<span class="tc">' + c + '</span>').join('');
+    // Le texte complet reste lu tel quel par les lecteurs d'écran
+    el.innerHTML = '<span class="sr-only">' + text + '</span><span aria-hidden="true"><span class="type-cursor"></span>' + chars + '</span>';
+    const letters = el.querySelectorAll('.tc');
+    const cursor = el.querySelector('.type-cursor');
+    let i = 0;
+    // Le curseur suit la dernière lettre écrite, puis clignote et s'efface
+    setTimeout(function tick() {
+      if (i < letters.length) { letters[i].classList.add('on'); letters[i].after(cursor); i++; setTimeout(tick, 45); }
+      else setTimeout(() => cursor.classList.add('done'), 3000);
+    }, 450);
   })();
 </script>

@@ -54,14 +54,14 @@ function getCategory(project: any) {
     <div class="orb orb-cyan"   style="width:350px;height:350px;bottom:-80px;right:-80px;opacity:0.2;"></div>
     <div class="container">
       <div style="text-align:center;position:relative;z-index:1">
-        <span class="section-label reveal">Vingt ans de terrain</span>
-        <h1 class="reveal reveal-delay-1" style="margin-top:1rem">
+        <span class="section-label">Vingt ans de terrain</span>
+        <h1 style="margin-top:1rem">
           Six métiers, <span class="gradient-text">une signature</span>
         </h1>
-        <p class="reveal reveal-delay-2" style="color:var(--text-3);font-size:1.05rem;max-width:560px;margin:1.25rem auto 0;line-height:1.8">
+        <p style="color:var(--text-3);font-size:1.05rem;max-width:560px;margin:1.25rem auto 0;line-height:1.8">
           Du portefeuille premium SFR au pilotage de production KEOS, via la formation, la qualité-méthodes, le management commercial et le développement web. Six fonctions exercées qui ont toutes nourri la même obsession : faire dialoguer les mondes que tout sépare.
         </p>
-        <p class="reveal reveal-delay-3" style="margin-top:1.5rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap">
+        <p style="margin-top:1.5rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap">
           <a href="/skills" style="font-weight:600">Mes compétences en détail</a>
           <a href="/realisations" style="font-weight:600">Mes applis de 2026</a>
         </p>
@@ -92,7 +92,7 @@ function getCategory(project: any) {
 
               <!-- Image -->
               {project.data.img && (
-                <div class="card-image">
+                <div class="card-image" style={`view-transition-name:${'vt-' + String('job-' + project.slug).replace(/[^a-zA-Z0-9-]/g, '-')}`}>
                   {project.data.img.endsWith('.svg') ? (
                     <object
                       data={project.data.img}
@@ -100,7 +100,7 @@ function getCategory(project: any) {
                       aria-label={project.data.img_alt ?? project.data.title}
                       width="800"
                       height="500"
-                    >
+                  >
                       <img src={project.data.img} alt={project.data.img_alt ?? project.data.title} loading="lazy" width="800" height="500" />
                     </object>
                   ) : (

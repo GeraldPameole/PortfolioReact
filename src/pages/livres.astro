@@ -40,7 +40,7 @@ function stars(n: number) {
     <div class="orb orb-violet" style="width:500px;height:500px;top:-150px;right:-100px;opacity:0.28;"></div>
     <div class="orb orb-orange" style="width:300px;height:300px;bottom:-60px;left:-60px;opacity:0.2;"></div>
     <div class="container">
-      <div class="hero-inner reveal">
+      <div class="hero-inner">
         <span class="section-label">Bibliothèque</span>
         <h1 style="margin-top:1rem">
           {sorted.length} livres qui<br/><span class="gradient-text-warm">ont structuré</span> ma façon de penser
@@ -55,7 +55,7 @@ function stars(n: number) {
   <section class="section">
     <div class="container">
       <!-- Category filter -->
-      <div class="cat-filters reveal">
+      <div class="cat-filters">
         {CATS.map(cat => (
           <button class={`cat-btn ${cat === 'Tous' ? 'active' : ''}`} data-cat={cat}>{cat}</button>
         ))}
@@ -72,7 +72,7 @@ function stars(n: number) {
           return (
             <a href={`/livres/${book.slug}`} class="book-card reveal" style={`transition-delay:${Math.min(i,6)*0.07}s`} data-cat={cat}>
               <!-- Cover -->
-              <div class="book-cover" style={`border-color:${color}30`}>
+              <div class="book-cover" style={`border-color:${color}30;view-transition-name:${'vt-' + String('book-' + book.slug).replace(/[^a-zA-Z0-9-]/g, '-')}`}>
                 {book.data.coverImage ? (
                   <img src={book.data.coverImage} alt={book.data.title} loading="lazy" />
                 ) : (
@@ -96,7 +96,7 @@ function stars(n: number) {
                 <div class="book-stars" aria-label={`Note: ${note}/5`}>
                   {Array.from({ length: s.full  }).map(() => <span class="star full"  style={`color:${color}`}>★</span>)}
                   {s.half                              &&     <span class="star half"  style={`color:${color}`}>★</span>}
-                  {Array.from({ length: s.empty }).map(() => <span class="star empty"             >☆</span>)}
+                  {Array.from({ length: s.empty }).map(() => <span class="star empty"           >☆</span>)}
                   <span class="note-num" style={`color:${color}`}>{note}/5</span>
                 </div>
 
@@ -121,7 +121,7 @@ function stars(n: number) {
   <!-- CTA -->
   <section class="section" style="padding-top:0;padding-bottom:6rem">
     <div class="container">
-      <div class="reading-cta reveal">
+      <div class="reading-cta">
         <span class="section-label">À propos</span>
         <h2 style="margin:.75rem 0">Pourquoi ces livres&nbsp;?</h2>
         <p>
@@ -203,6 +203,18 @@ function stars(n: number) {
   flex-shrink: 0;
 }
 .book-cover img { width: 100%; height: 100%; object-fit: cover; }
+/* Tranche suggérée : ombre le long du bord gauche, comme un livre relié */
+.book-cover::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 7px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,255,255,.12) 55%, rgba(0,0,0,.15));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .book-cover { transform-origin: left center; transition: transform .35s var(--ease-out), box-shadow .35s ease; }
+  .book-card:hover .book-cover, .book-card:focus-visible .book-cover {
+    transform: perspective(500px) rotateY(-16deg) translateX(3px);
+    box-shadow: -8px 10px 18px rgba(0,0,0,.45);
+  }
+}
 .book-cover-placeholder {
   width: 100%;
   height: 100%;

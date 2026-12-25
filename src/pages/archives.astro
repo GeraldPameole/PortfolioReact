@@ -45,12 +45,12 @@ const fmtDay = (d: Date) => String(d.getDate()).padStart(2, '0');
     <div class="orb orb-violet" style="width:500px;height:500px;top:-150px;left:-100px;opacity:0.3;"></div>
     <div class="container">
       <div class="hero-inner">
-        <span class="section-label reveal">Historique</span>
-        <h1 class="reveal reveal-delay-1">
+        <span class="section-label">Historique</span>
+        <h1>
           <span class="gradient-text">Archives</span><br/>
           du blog
         </h1>
-        <p class="hero-sub reveal reveal-delay-2">
+        <p class="hero-sub">
           {articles.length} articles publiés depuis {firstLabel}. Vue chronologique, du plus récent au plus ancien.
         </p>
       </div>
@@ -59,7 +59,7 @@ const fmtDay = (d: Date) => String(d.getDate()).padStart(2, '0');
 
   <div class="container section archives-wrap">
     <!-- Jump-to-year nav -->
-    <nav class="years-nav reveal" aria-label="Aller à une année">
+    <nav class="years-nav" aria-label="Aller à une année">
       {years.map(y => (
         <a href={`#year-${y}`} class="year-pill">{y}</a>
       ))}

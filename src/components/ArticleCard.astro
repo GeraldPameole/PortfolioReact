@@ -44,7 +44,7 @@ const accent = DOMAIN_COLOR[domain] ?? 'var(--violet-light)';
       <span class="card-sep">·</span>
       <span class="card-time">{readTime} min</span>
     </div>
-    <h3 class="card-title">{title}</h3>
+    <h3 class="card-title" style={`view-transition-name:${'vt-' + String(slug).replace(/[^a-zA-Z0-9-]/g, '-')}`}>{title}</h3>
     <p class="card-desc">{description}</p>
     <div class="card-footer">
       <time class="card-date">{date}</time>

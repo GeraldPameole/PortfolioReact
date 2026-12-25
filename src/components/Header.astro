@@ -13,7 +13,7 @@ const section = Object.entries(SECTION_OF).find(([p]) => currentPath.startsWith(
 const isActive = (href: string) => section ? section === href : currentPath.startsWith(href);
 ---
 
-<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="view-transition-name:site-header">
   <div class="header-inner">
     <!-- Logo -->
     <a href="/" class="logo" aria-label="GP, accueil">

@@ -46,7 +46,7 @@ const empty = 5 - full - (half ? 1 : 0);
       </a>
       <div class="hero-grid">
         <!-- Cover -->
-        <div class="cover-wrap" style={`border-color:${color}35`}>
+        <div class="cover-wrap" style={`border-color:${color}35;view-transition-name:${'vt-' + String('book-' + book.slug).replace(/[^a-zA-Z0-9-]/g, '-')}`}>
           {book.data.coverImage ? (
             <img src={book.data.coverImage} alt={`Couverture — ${book.data.title}`} class="cover-img" fetchpriority="high" decoding="async" />
           ) : (

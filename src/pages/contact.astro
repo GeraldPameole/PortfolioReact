@@ -13,11 +13,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="orb orb-cyan"   style="width:300px;height:300px;bottom:-60px;left:-60px;opacity:0.2;"></div>
     <div class="container">
       <div style="text-align:center;position:relative;z-index:1">
-        <span class="section-label reveal">Contact</span>
-        <h1 class="reveal reveal-delay-1" style="margin-top:1rem">
+        <span class="section-label">Contact</span>
+        <h1 style="margin-top:1rem">
           Parlons de votre <span class="gradient-text">projet</span>
         </h1>
-        <p class="reveal reveal-delay-2" style="color:var(--text-3);font-size:1.05rem;max-width:520px;margin:1.25rem auto 0;line-height:1.8">
+        <p style="color:var(--text-3);font-size:1.05rem;max-width:520px;margin:1.25rem auto 0;line-height:1.8">
           Transformation digitale, gestion de projet télécom, développement web ou formation —
           décrivez votre contexte et je vous réponds sous 24h avec une proposition concrète.
         </p>
@@ -32,7 +32,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="info-col">
 
         <!-- Coordonnées -->
-        <div class="info-card glass-card reveal">
+        <div class="info-card glass-card">
           <h2 class="info-title">Coordonnées</h2>
 
           <div class="info-item">
@@ -81,7 +81,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-secondary rdv-btn"
-              >
+            >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 Choisir un créneau →
               </a>
@@ -101,7 +101,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <!-- FAQ -->
-        <div class="faq-block glass-card reveal reveal-delay-1">
+        <div class="faq-block glass-card">
           <h2 class="info-title">Questions fréquentes</h2>
           <div class="faq-list">
             <details class="faq-item">
@@ -126,7 +126,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
 
       <!-- ── Right: form ───────────────────────────────────────────────── -->
-      <div class="form-col reveal reveal-delay-1">
+      <div class="form-col">
         <div class="form-card glass-card">
           <h2 class="form-title">Décrivez votre projet</h2>
           <p class="form-subtitle">Plus votre contexte est précis, plus ma réponse sera utile.</p>
@@ -222,7 +222,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </button>
           </form>
 
-          <div id="form-success" class="success-msg" hidden>
+          <div id="form-success" class="success-msg" hidden tabindex="-1" role="status">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             <div>
               <strong>Message envoyé !</strong>
@@ -439,10 +439,19 @@ a.info-val:hover { color: var(--violet-light); }
 .contact-grid > * { min-width: 0; }
 /* `display:flex` l'emportait sur l'attribut hidden : le message de succès s'affichait avant l'envoi */
 .success-msg[hidden] { display: none; }
+.submit-btn.is-sent, .submit-btn.is-sent:disabled { background: #16a34a; border-color: #16a34a; color: #fff; opacity: 1; box-shadow: 0 0 0 4px rgba(22,163,74,.18); }
+@media (prefers-reduced-motion: no-preference) {
+  .submit-btn { transition: background .3s ease, box-shadow .3s ease; }
+  .sent-check polyline { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-check .45s .1s ease-out forwards; }
+  @keyframes draw-check { to { stroke-dashoffset: 0; } }
+  .success-msg.pop { animation: fade-up .45s var(--ease-out) both; }
+}
 </style>
 
 <script>
-document.addEventListener('astro:page-load', () => {
+// Branché au chargement normal ET via astro:page-load (le routeur de transitions
+// d'Astro est retiré : sans ce repli, le script ne s'exécutait jamais).
+const initPage = () => {
   const form    = document.getElementById('contact-form') as HTMLFormElement | null;
   const success = document.getElementById('form-success');
   // Idempotence (Agent 2 #11) : evite N handlers cumules apres N navigations.
@@ -462,8 +471,14 @@ document.addEventListener('astro:page-load', () => {
         headers: { 'Accept': 'application/json' },
       });
       if (res.ok) {
-        form.style.display = 'none';
-        if (success) success.hidden = false;
+        // Le bouton devient une coche « Message envoyé », puis le message de confirmation s'affiche
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        btn.classList.add('is-sent');
+        btn.innerHTML = '<svg class="sent-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><polyline points="20 6 9 17 4 12" pathLength="1"/></svg> Message envoyé';
+        setTimeout(() => {
+          form.style.display = 'none';
+          if (success) { success.hidden = false; success.classList.add('pop'); success.focus?.(); }
+        }, reduce ? 0 : 1400);
       } else {
         // Log détaillé en console pour faciliter le diagnostic (HTTP code + body)
         let errBody = '';
@@ -487,5 +502,8 @@ document.addEventListener('astro:page-load', () => {
       btn.disabled = false;
     }
   });
-});
+};
+document.addEventListener('astro:page-load', initPage);
+if (document.readyState !== 'loading') initPage();
+else document.addEventListener('DOMContentLoaded', initPage);
 </script>

@@ -104,6 +104,7 @@ const pageTitle = title.length + SUFFIX.length <= 65 ? `${title}${SUFFIX}` : tit
   <!-- JSON-LD structured data -->
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd ?? personSchema)} />
 
+  <script is:inline>document.documentElement.classList.add('js');</script>
   <slot name="head" />
 </head>
 <body>
@@ -123,7 +124,12 @@ const pageTitle = title.length + SUFFIX.length <= 65 ? `${title}${SUFFIX}` : tit
       );
       // :not(.visible) → skippe les éléments déjà révélés. Évite des appels
       // observe() inutiles à chaque navigation client-side.
-      const observe = () => document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+      // Les cartes déjà à l'écran sont affichées tout de suite (pas de flash au chargement)
+      const observe = () => document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+        else observer.observe(el);
+      });
+      observe();
       document.addEventListener('DOMContentLoaded', observe);
       document.addEventListener('astro:page-load', observe);
       // Cleanup au teardown (pwa/back-forward cache, fermeture onglet)

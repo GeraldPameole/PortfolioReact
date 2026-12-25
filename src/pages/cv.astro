@@ -180,13 +180,18 @@ const COMPETENCES = [
           history.replaceState(null, '', window.location.pathname);
         }
       })();
-      document.addEventListener('astro:page-load', () => {
+      // Branché au chargement normal ET via astro:page-load (le routeur de transitions
+      // d'Astro est retiré : sans ce repli, le script ne s'exécutait jamais).
+      const initPage = () => {
         const btn = document.getElementById('cv-print-btn');
         if (btn && !btn.dataset.bound) {
           btn.dataset.bound = '1';
           btn.addEventListener('click', () => window.print());
         }
-      });
+      };
+      document.addEventListener('astro:page-load', initPage);
+      if (document.readyState !== 'loading') initPage();
+      else document.addEventListener('DOMContentLoaded', initPage);
     </script>
 
     <article class="cv-doc">

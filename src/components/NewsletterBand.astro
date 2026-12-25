@@ -165,7 +165,9 @@ const FORM_ACTION = "https://buttondown.com/api/emails/embed-subscribe/Apex_971"
 </style>
 
 <script>
-document.addEventListener('astro:page-load', () => {
+// Branché au chargement normal ET via astro:page-load (le routeur de transitions
+// d'Astro est retiré : sans ce repli, le script ne s'exécutait jamais).
+const initPage = () => {
   const form = document.getElementById('nl-form') as HTMLFormElement | null;
   const success = document.getElementById('nl-success');
   // Idempotence (Agent 2 #11) : evite N handlers cumules apres N navigations.
@@ -198,5 +200,8 @@ document.addEventListener('astro:page-load', () => {
       alert('Une erreur s\'est produite. Réessayez ou écrivez-moi directement.');
     }
   });
-});
+};
+document.addEventListener('astro:page-load', initPage);
+if (document.readyState !== 'loading') initPage();
+else document.addEventListener('DOMContentLoaded', initPage);
 </script>

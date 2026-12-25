@@ -41,14 +41,14 @@ const ICON_PATHS: Record<string, string> = {
       <div class="hero-grid">
         <!-- Text -->
         <div class="hero-text">
-          <span class="section-label reveal">À propos</span>
-          <h1 class="reveal reveal-delay-1" style="margin-top:1rem">
+          <span class="section-label">À propos</span>
+          <h1 style="margin-top:1rem">
             Bonjour, je suis<br/><span class="gradient-text">Gérald Paméole</span>
           </h1>
-          <p class="hero-tagline reveal reveal-delay-2">
+          <p class="hero-tagline">
             Je pilote des projets. Et je sais les coder.
           </p>
-          <p class="reveal reveal-delay-3" style="color:var(--text-3);font-size:1.05rem;line-height:1.85;max-width:560px">
+          <p style="color:var(--text-3);font-size:1.05rem;line-height:1.85;max-width:560px">
             <strong style="color:var(--text-1)">Vingt ans, six métiers, un même fil.</strong><br/>
             J'ai démarré sur le terrain de la relation client premium chez SFR, fait grimper des objectifs commerciaux,
             structuré des méthodes qualité, formé plus de 500 collaborateurs, bâti des plateformes React,
@@ -57,14 +57,14 @@ const ICON_PATHS: Record<string, string> = {
             Relation client, développement commercial, qualité-méthodes, ingénierie pédagogique, dev web, pilotage d'activité :
             ma force, c'est de naviguer entre eux pour traduire la complexité en livrables qui tiennent.
           </p>
-          <div class="hero-ctas reveal reveal-delay-4">
+          <div class="hero-ctas">
             <a href="/contact" class="btn btn-primary">Me contacter</a>
             <a href="/metiers" class="btn btn-secondary">Voir mon parcours</a>
           </div>
         </div>
 
         <!-- Stats panel -->
-        <div class="hero-stats-panel reveal reveal-delay-2">
+        <div class="hero-stats-panel">
           <div class="stat-item">
             <span class="stat-num gradient-text">20+</span>
             <span class="stat-txt">années d'expérience</span>
@@ -90,12 +90,12 @@ const ICON_PATHS: Record<string, string> = {
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-label reveal">Parcours</span>
-        <h2 class="reveal reveal-delay-1">Mon <span class="gradient-text">parcours</span></h2>
+        <span class="section-label">Parcours</span>
+        <h2>Mon <span class="gradient-text">parcours</span></h2>
       </div>
       <div class="timeline">
         {TIMELINE.map((t, i) => (
-          <div class="timeline-item reveal" style={`transition-delay:${i*0.1}s`}>
+          <div class="timeline-item" style={`transition-delay:${i*0.1}s`}>
             <div class="timeline-icon" aria-hidden="true" style={`background:${t.color}18;border-color:${t.color}40`}><span class="timeline-dot" style={`background:${t.color}`}></span></div>
             <div class="timeline-line" style={`background:${t.color}30`}></div>
             <div class="timeline-content glass-card">
@@ -116,8 +116,8 @@ const ICON_PATHS: Record<string, string> = {
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-label reveal">Valeurs</span>
-        <h2 class="reveal reveal-delay-1">Ce qui guide <span class="gradient-text">mon travail</span>, preuves à l’appui</h2>
+        <span class="section-label">Valeurs</span>
+        <h2>Ce qui guide <span class="gradient-text">mon travail</span>, preuves à l’appui</h2>
       </div>
       <div class="vals-grid">
         {VALS.map((v, i) => (
@@ -136,7 +136,7 @@ const ICON_PATHS: Record<string, string> = {
   <!-- CTA contact -->
   <section class="section" style="padding-bottom:7rem">
     <div class="container container-sm">
-      <div class="contact-cta glass-card reveal" style="text-align:center;padding:4rem 3rem">
+      <div class="contact-cta glass-card" style="text-align:center;padding:4rem 3rem">
         <h2 style="font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:1rem">
           Vous avez un projet ?<br/><span class="gradient-text">Parlons-en.</span>
         </h2>
@@ -223,6 +223,14 @@ const ICON_PATHS: Record<string, string> = {
   align-self: stretch;
   margin: 0 auto;
   min-height: 60px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline.tl-ready .timeline-line { transform: scaleY(0); transform-origin: top; transition: transform .9s var(--ease-out); }
+  .timeline.tl-ready .timeline-icon { opacity: .35; transition: opacity .4s ease, box-shadow .6s ease; }
+  .timeline.tl-ready .timeline-content { opacity: 0; transform: translateY(10px); transition: opacity .5s ease .15s, transform .5s var(--ease-out) .15s; }
+  .timeline.tl-ready .timeline-item.tl-in .timeline-line { transform: scaleY(1); }
+  .timeline.tl-ready .timeline-item.tl-in .timeline-icon { opacity: 1; box-shadow: 0 0 0 6px rgba(var(--accent-rgb), .08); }
+  .timeline.tl-ready .timeline-item.tl-in .timeline-content { opacity: 1; transform: none; }
 }
 .timeline-content {
   padding: 1.25rem 1.5rem;
@@ -329,3 +337,17 @@ const ICON_PATHS: Record<string, string> = {
   .timeline-item { grid-template-columns: 44px 16px 1fr; }
 }
 </style>
+
+<script>
+  // Ligne du temps : chaque poste s'allume quand on l'atteint (une seule fois).
+  const tl = document.querySelector<HTMLElement>('.timeline');
+  if (tl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    tl.classList.add('tl-ready');
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('tl-in');
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -20% 0px' });
+    tl.querySelectorAll('.timeline-item').forEach((el) => io.observe(el));
+  }
+</script>

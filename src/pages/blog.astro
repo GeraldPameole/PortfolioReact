@@ -18,20 +18,20 @@ const DOMAINS = [...new Set(articles.map((a: any) => a.data.domain).filter(Boole
     <div class="orb orb-violet" style="width:500px;height:500px;top:-150px;left:-100px;opacity:0.3;"></div>
     <div class="container">
       <div class="hero-inner">
-        <span class="section-label reveal">Blog</span>
-        <h1 class="reveal reveal-delay-1">
+        <span class="section-label">Blog</span>
+        <h1>
           <span class="gradient-text">{articles.length} articles</span><br/>
           sur l'expertise métier
         </h1>
-        <p class="hero-sub reveal reveal-delay-2">Management, transformation digitale, développement web, formation et productivité.</p>
-        <p class="reveal reveal-delay-3" style="margin-top:1rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap"><a href="/livres" style="font-weight:600">Mes lectures</a><a href="/archives" style="font-weight:600">Archives</a></p>
+        <p class="hero-sub">Management, transformation digitale, développement web, formation et productivité.</p>
+        <p style="margin-top:1rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap"><a href="/livres" style="font-weight:600">Mes lectures</a><a href="/archives" style="font-weight:600">Archives</a></p>
       </div>
     </div>
   </div>
 
   <div class="container section">
     <!-- Domain filters -->
-    <div class="filters reveal">
+    <div class="filters">
       <button class="filter-btn active" data-filter="all">Tous ({articles.length})</button>
       {DOMAINS.map(d => (
         <button class="filter-btn" data-filter={d}>
@@ -41,7 +41,7 @@ const DOMAINS = [...new Set(articles.map((a: any) => a.data.domain).filter(Boole
     </div>
 
     <!-- Search -->
-    <div class="search-wrap reveal">
+    <div class="search-wrap">
       <input
         type="search"
         id="blog-search"
@@ -62,7 +62,7 @@ const DOMAINS = [...new Set(articles.map((a: any) => a.data.domain).filter(Boole
           data-domain={(a.data as any).domain ?? ''}
           data-title={((a.data as any).title ?? '').toLowerCase()}
           data-desc={((a.data as any).description ?? '').toLowerCase()}
-        >
+      >
           <ArticleCard article={a} />
         </div>
       ))}
@@ -78,7 +78,7 @@ const DOMAINS = [...new Set(articles.map((a: any) => a.data.domain).filter(Boole
     <nav id="pagination" class="pagination" aria-label="Pagination des articles"></nav>
 
     <!-- Lien vers la vue chronologique -->
-    <div class="archives-cta reveal">
+    <div class="archives-cta">
       <a href="/archives" class="archives-link">
         Voir tous les articles par année
         <span aria-hidden="true">→</span>

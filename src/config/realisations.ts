@@ -9,6 +9,8 @@ export interface Realisation {
   stack: string[];
   url?: string;
   image?: string;
+  /** Capture haute (page entière) qui défile dans le cadre sur /realisations. */
+  scrollImage?: string;
   /** Format de la capture : écran de téléphone (portrait) ou d'ordinateur (paysage). */
   imageShape?: 'phone' | 'desktop';
   /** Étude de cas courte, affichée sur /realisations : le problème, les choix, ce que ça donne. */
@@ -38,6 +40,7 @@ export const REALISATIONS: Realisation[] = [
     },
     url: 'https://cap92.vercel.app/accueil.html',
     image: '/images/realisations/miamove.webp',
+    scrollImage: '/images/realisations/miamove-scroll.webp',
     bg: '#FF8A1F',
     fg: '#14213D',
   },
@@ -59,6 +62,7 @@ export const REALISATIONS: Realisation[] = [
     },
     url: 'https://pianimo.vercel.app',
     image: '/images/realisations/pianimo.webp',
+    scrollImage: '/images/realisations/pianimo-scroll.webp',
     bg: '#1E1B4B',
     fg: '#E9D5FF',
   },

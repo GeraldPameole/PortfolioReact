@@ -144,7 +144,9 @@ const year = new Date().getFullYear();
 </style>
 
 <script>
-document.addEventListener('astro:page-load', () => {
+// Branché au chargement normal ET via astro:page-load (le routeur de transitions
+// d'Astro est retiré : sans ce repli, le script ne s'exécutait jamais).
+const initPage = () => {
   const form = document.getElementById('footer-nl-form') as HTMLFormElement | null;
   // Idempotence (Agent 2 #11) : evite d'attacher N handlers submit apres
   // N navigations -> sinon 1 click = N inscriptions a la newsletter.
@@ -167,5 +169,8 @@ document.addEventListener('astro:page-load', () => {
       btn.disabled = false;
     }
   });
-});
+};
+document.addEventListener('astro:page-load', initPage);
+if (document.readyState !== 'loading') initPage();
+else document.addEventListener('DOMContentLoaded', initPage);
 </script>
