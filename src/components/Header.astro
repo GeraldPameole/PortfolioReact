@@ -8,7 +8,7 @@ const NAV = [
 
 const currentPath = Astro.url.pathname;
 // /skills fait partie du Parcours, /livres de la rubrique Articles.
-const SECTION_OF: Record<string, string> = { '/skills': '/metiers', '/domaines': '/metiers', '/livres': '/blog', '/themes': '/blog', '/archives': '/blog' };
+const SECTION_OF: Record<string, string> = { '/skills': '/metiers', '/domaines': '/metiers', '/livres': '/blog', '/archives': '/blog' };
 const section = Object.entries(SECTION_OF).find(([p]) => currentPath.startsWith(p))?.[1];
 const isActive = (href: string) => section ? section === href : currentPath.startsWith(href);
 ---

@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/themes",
+      "destination": "/domaines/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/themes",
+      "destination": "/domaines/",
+      "permanent": true
+    },
+    {
       "source": "/blog/developpement-web/frameworks-javascript-analyse-2024",
       "destination": "/blog/developpement-web/frameworks-javascript-2026/",
       "permanent": true

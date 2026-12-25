@@ -124,7 +124,23 @@ const year = new Date().getFullYear();
 .fnl-btn[disabled] { opacity:.6; cursor:default; }
 .fnl-success { color:#86efac; font-size:0.9rem; font-weight:600; }
 @media(max-width:900px){ .footer-grid{grid-template-columns:1fr 1fr;} .footer-brand{grid-column:1/-1;} }
-@media(max-width:600px){ .footer-grid{grid-template-columns:1fr;} .footer-bottom{flex-direction:column;align-items:flex-start;} .footer-newsletter{flex-direction:column;align-items:stretch;} .fnl-form{width:100%;} }
+@media(max-width:600px){
+  /* Téléphone : pied de page compact — liens sur 3 colonnes, contact sur une ligne, moins d'espaces */
+  .footer { padding:2.5rem 0 1.5rem; }
+  .footer-grid { grid-template-columns:1fr; gap:1.75rem; padding-bottom:1.75rem; margin-bottom:1.25rem; }
+  .footer-logo { margin-bottom:.6rem; }
+  .footer-tagline { margin-bottom:1rem; font-size:.85rem; line-height:1.6; }
+  .fnav-title { margin-bottom:.7rem; }
+  .footer-nav ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.15rem 1rem; }
+  .footer-nav a { display:block; padding:.4rem 0; font-size:.875rem; }
+  .footer-contact { flex-direction:row; flex-wrap:wrap; gap:.5rem 1.5rem; }
+  .footer-contact .btn { display:none; }
+  .footer-contact .fnav-title { flex-basis:100%; margin-bottom:.1rem; }
+  .contact-item { padding:.3rem 0; }
+  .footer-newsletter { flex-direction:column; align-items:stretch; gap:.85rem; padding:0; margin-bottom:1.25rem; }
+  .fnl-form { width:100%; min-width:0; }
+  .footer-bottom { flex-direction:column; align-items:flex-start; gap:.6rem; }
+}
 </style>
 
 <script>
