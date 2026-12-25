@@ -39,5 +39,3 @@ Si vous avez apprécié *The Lean Startup*, ces ressources pourraient vous inté
 - [Frameworks JavaScript en 2026 : adopter ou attendre](/blog/developpement-web/frameworks-javascript-2026) — application des principes Lean au choix de technologies
 - [Marketing digital en 2026 : AEO, agents IA, et ce qui résiste vraiment](/blog/marketing-communication/strategies-marketing-digital-2026) — approches agiles pour le marketing moderne
 - *[Good to Great](/livres/good-to-great)* — comprendre comment les entreprises passent de bonnes à exceptionnelles
-
-**Note des lecteurs : 4.7/5** - Un livre qui a transformé l'approche entrepreneuriale moderne

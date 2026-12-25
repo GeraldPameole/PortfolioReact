@@ -39,5 +39,3 @@ Si vous avez apprécié *Atomic Habits*, ces ressources pourraient vous intéres
 - [Pourquoi la formation ponctuelle ne suffit plus — créer une culture apprenante](/blog/formation/apprentissage-continu-developpement-competences) — comment appliquer les principes des habitudes atomiques à l'acquisition de compétences
 - [Reconversion professionnelle réussie : les trois phases qui font la différence](/blog/reconversion-carriere/reconversion-professionnelle-reussie) — utiliser les micro-habitudes pour faciliter une transition de carrière
 - *[Deep Work](/livres/deep-work)* — combiner concentration profonde et habitudes atomiques pour une productivité maximale
-
-**Note des lecteurs : 4.9/5** - Un livre qui a transformé la vision du développement personnel pour des millions de lecteurs

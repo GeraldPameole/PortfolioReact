@@ -41,5 +41,3 @@ Si vous avez apprécié *Deep Work*, ces ressources pourraient vous intéresser 
 - [Audit de temps : où va vraiment votre journée de travail](/blog/productivite-methodes/gestion-temps-professionnels) — pour approfondir les méthodes de gestion du temps
 - [La méthode GTD expliquée : vider son esprit pour gagner en clarté](/blog/productivite-methodes/methode-gtd-expliquee) — une approche complémentaire à Deep Work pour organiser efficacement son travail
 - *[Atomic Habits](/livres/atomic-habits)* — comment construire des habitudes durables, y compris celles de concentration profonde
-
-**Note des lecteurs : 4.8/5** - Un livre qui transforme durablement la façon de travailler de ses lecteurs

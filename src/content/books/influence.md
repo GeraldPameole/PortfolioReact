@@ -41,5 +41,3 @@ Si vous avez apprécié *Influence*, ces ressources pourraient vous intéresser 
 - [Négocier son salaire : les techniques qui font vraiment la différence](/blog/developpement-commercial/negocier-salaire-techniques-avancees) — application concrète des principes d'influence dans un contexte professionnel
 - [Mentorat en entreprise : comment structurer un programme qui fonctionne vraiment](/blog/formation/mentoring-developpement-professionnel) — comment l'influence positive peut transformer votre carrière
 - *[Atomic Habits](/livres/atomic-habits)* — comprendre les mécanismes psychologiques derrière la formation des habitudes
-
-**Note des lecteurs : 4.9/5** - Un classique intemporel de la psychologie comportementale

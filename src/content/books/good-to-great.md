@@ -41,5 +41,3 @@ Si vous avez apprécié *Good to Great*, ces ressources pourraient vous intéres
 - [Ce que le leadership change vraiment — autorité, influence et légitimité sans titre](/blog/leadership-management/importance-leadership) — approfondir les principes du leadership de niveau 5
 - [Agile en pratique : sprint planning, backlog et rétrospectives qui servent vraiment](/blog/gestion-projet/gestion-projet-agile-meilleures-pratiques) — mettre en œuvre la discipline et l'agilité dans la gestion de projet
 - *[The Lean Startup](/livres/lean-startup)* — appliquer des principes d'excellence dans le contexte entrepreneurial
-
-**Note des lecteurs : 4.8/5** - Un classique incontournable du management moderne

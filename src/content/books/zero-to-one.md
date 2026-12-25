@@ -40,5 +40,3 @@ Si vous avez apprécié *Zero to One*, ces ressources pourraient vous intéresse
 - [Tendances du développement web 2025-2026 : ce qui est adopté, ce qui est expérimental](/blog/innovation-technologies/nouvelles-tendances-developpement-web) — comprendre les tendances actuelles en développement web
 - [IA et workflows professionnels en 2026 : agents, MCP, et ce qui marche vraiment](/blog/innovation-technologies/ia-workflows-pro-2026) — agents, MCP et coding tools : ce qui marche vraiment en 2026
 - *[The Lean Startup](/livres/lean-startup)* — une approche complémentaire de la création d'entreprise
-
-**Note des lecteurs : 4.7/5** - Un ouvrage fondamental qui transforme la façon de penser l'innovation
