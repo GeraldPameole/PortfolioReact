@@ -385,9 +385,10 @@ const accentStyle = `--accent:${accent.color};--accent-rgb:${accent.rgb}`;
 /* Téléphone : l'illustration devient un bandeau au-dessus du titre, au lieu de passer sous le texte */
 @media(max-width:640px) {
   .project-hero { min-height: 0; justify-content: flex-start; }
-  .hero-image-wrap { position: relative; inset: auto; height: clamp(150px, 46vw, 220px); margin-top: 72px; }
-  .hero-image { opacity: .85; }
-  .hero-image-overlay { background: linear-gradient(to top, var(--bg-0) 0%, transparent 45%); }
+  /* Illustration entière, en petit : toute sa largeur, hauteur selon ses proportions, rien de rogné */
+  .hero-image-wrap { position: relative; inset: auto; height: auto; margin: 1rem 1rem 0; border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(var(--accent-rgb), 0.18); }
+  .hero-image { display: block; height: auto; object-fit: contain; opacity: 1; }
+  .hero-image-overlay { display: none; }
   .hero-content { padding-top: 1.25rem; padding-bottom: 2.5rem; }
   .back-link { margin-bottom: 1.25rem; }
 }
