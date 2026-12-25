@@ -1,152 +1,187 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { REALISATIONS } from '../config/realisations';
 
-const articles = await getCollection('articles');
-const works    = await getCollection('work');
+const app = (slug: string) => REALISATIONS.find((r) => r.slug === slug)!;
 
-// Couleurs alignées avec src/config/domains.ts :
-//   gestion-projet → blue · developpement-web → green · developpement-commercial → orange
-//   qualite-process → purple · formation → yellow
-const TIMELINE = [
-  { period: 'Avril 2021 – Présent',     role: 'Pilote de Production & Chef de Projet Maintenance FTTB', company: 'KEOS TELECOM',   domain: 'Gestion de projet', color: '#60a5fa', icon: '🚀' },
-  { period: 'Juin 2020 – Février 2021', role: 'Développeur Front-End',                                  company: "ACTIV'PARTNERS", domain: 'Développement web', color: '#34d399', icon: '💻' },
-  { period: 'Juin 2015 – Juin 2018',    role: 'Superviseur Développement Commercial',                  company: 'SFR',            domain: 'Développement commercial', color: '#fb923c', icon: '🤝' },
-  { period: '2012 – Juin 2015',         role: 'Chargé de Qualité, Formation & Méthodes',                company: 'SFR',            domain: 'Qualité & process', color: '#a78bfa', icon: '✅' },
-  { period: 'Juin 2009 – Juin 2012',    role: 'Chargé de Formation (Offshore & Accompagnement)',        company: 'SFR',            domain: 'Formation & pédagogie', color: '#fbbf24', icon: '🎓' },
+// Chaque appli part d'une pratique personnelle (centres d'intérêt du CV).
+const ORIGINES = [
+  { slug: 'pianimo',    passion: 'Le piano',  texte: 'Je joue du piano. Seul devant l’instrument, on ne sait pas si on joue juste : Pianimo écoute et corrige, note à note.' },
+  { slug: 'marginalia', passion: 'La lecture', texte: 'Je lis beaucoup, des classiques chinois à la philosophie. Marginalia range une bibliothèque en scannant les livres, et relie les lecteurs.' },
+  { slug: 'miamove',    passion: 'Le sport',   texte: 'Je roule en gravel et je joue au handball. Miamove réunit séances, repas et suivi du poids, sans salle ni régime triste.' },
 ];
 
-// Chaque principe est illustré par un fait tiré du parcours (CV, pages métiers).
-const VALS = [
-  { icon: 'chart', title: 'Rendre les résultats visibles', desc: 'Chez KEOS Telecom, 15 indicateurs suivis en temps réel et 98,7 % de disponibilité maintenue sur un réseau critique.' },
-  { icon: 'users', title: 'Faire travailler ensemble',     desc: '17 mainteneurs sous-traitants pilotés au quotidien, entre la supervision réseau, le terrain et la direction.' },
-  { icon: 'trend', title: 'Améliorer sans relâche',        desc: '−40 % de pannes récurrentes en 12 mois, en automatisant les tests et en formant les équipes terrain.' },
-  { icon: 'book',  title: 'Apprendre et transmettre',      desc: 'Plus de 500 collaborateurs formés chez SFR. En 2026, quatre applis construites de A à Z pour rester à jour.' },
+// Du plus ancien au plus récent : le fil se lit dans l'ordre.
+// `fait` vient du CV, `garde` est la leçon que j'en tire.
+const PARCOURS = [
+  { period: '2005 – 2009', role: 'Chargé de développement commercial, relation client premium', company: 'SFR', slug: 'customer-care-officer', color: '#fb923c',
+    fait: 'Un portefeuille de 150 à 300 clients haut de gamme, des résiliations divisées par deux.',
+    garde: 'Écouter avant de proposer : un client reste quand il se sent compris.' },
+  { period: '2009 – 2012', role: 'Chargé de formation, offshore et accompagnement', company: 'SFR', slug: 'training-officer', color: '#fbbf24',
+    fait: 'Plus de 150 sessions animées et 200 collaborateurs accompagnés, entre la France et des centres à l’étranger.',
+    garde: 'Une méthode ne vaut que si quelqu’un d’autre peut l’appliquer sans moi.' },
+  { period: '2012 – 2015', role: 'Chargé de qualité, formation et méthodes', company: 'SFR', slug: 'former', color: '#a78bfa',
+    fait: 'Plus de 500 collaborateurs formés, 12 processus commerciaux corrigés.',
+    garde: 'Une erreur qui revient vient presque toujours du processus, rarement de la personne.' },
+  { period: '2015 – 2018', role: 'Superviseur développement commercial', company: 'SFR', slug: 'sales-team-manager', color: '#f97316',
+    fait: '110 % des objectifs trois années de suite, avec une équipe suivie au quotidien.',
+    garde: 'Un chiffre regardé chaque jour change plus de choses qu’un discours.' },
+  { period: '2020', role: 'Titre de développeur full stack JavaScript (niveau bac + 3/4)', company: 'IFOCOP', slug: null, color: '#22d3ee',
+    fait: 'Une reconversion choisie : React, Node.js, gestion de projet agile.',
+    garde: 'Repartir de zéro dans un métier technique, et y prendre goût.' },
+  { period: '2020 – 2021', role: 'Développeur front-end', company: 'ACTIV’PARTNERS', slug: 'web-developer', color: '#34d399',
+    fait: '8 sites refondus pour des clients, dans les délais et le budget.',
+    garde: 'Livrer petit et souvent vaut mieux qu’attendre la version parfaite.' },
+  { period: 'Depuis 2021', role: 'Pilote de production et chef de projet maintenance fibre (FTTB)', company: 'KEOS Telecom', slug: 'project-manager', color: '#60a5fa',
+    fait: '17 mainteneurs sous-traitants pilotés, 98,7 % de disponibilité, −40 % de pannes récurrentes en un an.',
+    garde: 'Piloter, c’est rendre visible ce qui va casser avant que ça casse.' },
 ];
-const ICON_PATHS: Record<string, string> = {
-  chart: 'M3 3v18h18M7 15l4-4 3 3 5-6',
-  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
-  trend: 'M23 18l-9.5-9.5-5 5L1 6M17 18h6v-6',
-  book:  'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
-};
+
+// Une vraie séquence : l'ordre dans lequel je mène un projet. Chaque étape a sa preuve.
+const METHODE = [
+  { titre: 'Cadrer', texte: 'Qui décide, qui construit, qui utilise ? J’écris le problème en une phrase que les trois comprennent.',
+    preuve: 'Chez KEOS Telecom, l’interface quotidienne entre la supervision réseau, le terrain et la direction.' },
+  { titre: 'Mesurer', texte: 'Je choisis quelques indicateurs avant de commencer, pour savoir si l’on avance vraiment.',
+    preuve: '15 indicateurs suivis en temps réel sur un réseau critique.' },
+  { titre: 'Livrer petit', texte: 'Une première version utilisable vite, puis des améliorations au vu de l’usage réel.',
+    preuve: 'Quatre applis conçues et mises en ligne en 2026, de l’idée au code.' },
+  { titre: 'Transmettre', texte: 'Je documente et je forme, pour que le résultat tienne sans moi.',
+    preuve: 'Plus de 500 collaborateurs formés chez SFR.' },
+];
 ---
 
-<BaseLayout title="À propos" description="Gérald Paméole — je pilote des projets et je sais les coder. 20 ans entre télécom, formation, commercial et développement web.">
+<BaseLayout title="À propos" description="Gérald Paméole : vingt ans entre la relation client, la formation, le commercial, le pilotage télécom et le code. Pourquoi je construis des applis, ce que chaque poste m’a appris et comment je travaille.">
 
-  <!-- Hero -->
-  <div class="about-hero">
-    <div class="orb orb-violet" style="width:500px;height:500px;top:-150px;right:-100px;opacity:0.28;"></div>
-    <div class="orb orb-cyan"   style="width:300px;height:300px;bottom:-80px;left:-60px;opacity:0.2;"></div>
-    <div class="container">
-      <div class="hero-grid">
-        <!-- Text -->
-        <div class="hero-text">
-          <span class="section-label">À propos</span>
-          <h1 style="margin-top:1rem">
-            Bonjour, je suis<br/><span class="gradient-text">Gérald Paméole</span>
-          </h1>
-          <p class="hero-tagline">
-            Je pilote des projets. Et je sais les coder.
-          </p>
-          <p style="color:var(--text-3);font-size:1.05rem;line-height:1.85;max-width:560px">
-            <strong style="color:var(--text-1)">Vingt ans, six métiers, un même fil.</strong><br/>
-            J'ai démarré sur le terrain de la relation client premium chez SFR, fait grimper des objectifs commerciaux,
-            structuré des méthodes qualité, formé plus de 500 collaborateurs, bâti des plateformes React,
-            piloté des infrastructures télécoms critiques — toujours avec la même obsession : faire dialoguer
-            les mondes que tout sépare.<br/><br/>
-            Relation client, développement commercial, qualité-méthodes, ingénierie pédagogique, dev web, pilotage d'activité :
-            ma force, c'est de naviguer entre eux pour traduire la complexité en livrables qui tiennent.
-          </p>
-          <div class="hero-ctas">
-            <a href="/contact" class="btn btn-primary">Me contacter</a>
-            <a href="/metiers" class="btn btn-secondary">Voir mon parcours</a>
-          </div>
-        </div>
-
-        <!-- Stats panel -->
-        <div class="hero-stats-panel">
-          <div class="stat-item">
-            <span class="stat-num gradient-text">20+</span>
-            <span class="stat-txt">années d'expérience</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num gradient-text">{articles.length}</span>
-            <span class="stat-txt">articles publiés</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num gradient-text">500+</span>
-            <span class="stat-txt">professionnels formés</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num gradient-text">{works.length}</span>
-            <span class="stat-txt">expériences clés</span>
-          </div>
+  <!-- Ouverture -->
+  <header class="ab-hero">
+    <div class="orb orb-violet" style="width:500px;height:500px;top:-150px;right:-100px;opacity:0.22;"></div>
+    <div class="container ab-hero-grid">
+      <div>
+        <p class="ab-name">Gérald Paméole</p>
+        <h1 class="ab-title">Vingt ans à faire se comprendre ceux qui décident, ceux qui construisent et ceux qui utilisent.</h1>
+        <p class="ab-lead">
+          J’ai commencé face aux clients, puis j’ai formé, structuré des méthodes, dirigé une équipe commerciale.
+          En 2020, je suis devenu développeur. Aujourd’hui je pilote un réseau fibre, et je construis mes propres applis.
+          Ces métiers ont l’air éloignés ; ils m’ont appris la même chose : un projet réussit quand chacun comprend ce que l’autre attend.
+        </p>
+        <div class="hero-ctas">
+          <a href="/contact" class="btn btn-primary">Me contacter</a>
+          <a href="#pourquoi" class="btn btn-secondary">Pourquoi je code</a>
         </div>
       </div>
+      <aside class="ab-now glass-card" aria-label="En ce moment">
+        <p class="ab-now-h">En ce moment</p>
+        <dl>
+          <div><dt>Le jour</dt><dd>Pilote de production fibre chez KEOS Telecom</dd></div>
+          <div><dt>Le soir</dt><dd>Quatre applis construites en 2026, deux déjà en ligne</dd></div>
+          <div><dt>Où</dt><dd>En télétravail depuis Bordeaux, déplacements possibles</dd></div>
+          <div><dt>Ouvert à</dt><dd>Pilotage de projet, transformation, formation, développement</dd></div>
+        </dl>
+      </aside>
     </div>
-  </div>
+  </header>
+
+  <!-- Pourquoi je code -->
+  <section class="section" id="pourquoi">
+    <div class="container">
+      <div class="ab-why-head">
+        <h2>Pourquoi un chef de projet <span class="gradient-text">se met à coder</span></h2>
+        <p>
+          Je me suis formé au développement en 2020, puis j’ai codé pour des clients. En 2026, j’ai repris le clavier pour moi :
+          chaque appli part d’une chose que je pratique et d’un outil qui me manquait. Les construire de A à Z,
+          c’est aussi ma façon de rester crédible face aux équipes techniques que je pilote.
+        </p>
+      </div>
+      <div class="ab-why-grid">
+        {ORIGINES.map((o) => {
+          const a = app(o.slug);
+          return (
+            <a class="ab-why-card glass-card" href={`/realisations#${a.slug}`}>
+              <div class={`ab-why-shot ${a.imageShape === 'desktop' ? 'is-desk' : ''}`} style={`background:${a.bg}`}>
+                <img src={a.image} alt={`Écran de l’appli ${a.name}`} loading="lazy" decoding="async"
+                  width={a.imageShape === 'desktop' ? 1280 : 300} height={a.imageShape === 'desktop' ? (a.imageHeight ?? 800) : 600} />
+              </div>
+              <div class="ab-why-body">
+                <p class="ab-why-passion">{o.passion}</p>
+                <h3>{a.name} <span>· {a.tagline}</span></h3>
+                <p>{o.texte}</p>
+                <span class="ab-more">Voir l’appli</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+      <p class="ab-why-foot">
+        La quatrième, <a href="/realisations#sitebuilder">SiteBuilder</a>, aide les indépendants à créer leur site sans coder : c’est la formation, par d’autres moyens.
+      </p>
+    </div>
+  </section>
+
+  <div class="divider-glow container"></div>
 
   <!-- Parcours -->
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Parcours</span>
-        <h2>Mon <span class="gradient-text">parcours</span></h2>
+        <h2>Ce que chaque poste <span class="gradient-text">m’a appris</span></h2>
+        <p class="ab-sub">Du premier au dernier. Le détail de chaque poste est sur la page <a href="/metiers">Parcours</a> et dans le <a href="/cv">CV</a>.</p>
       </div>
-      <div class="timeline">
-        {TIMELINE.map((t, i) => (
-          <div class="timeline-item" style={`transition-delay:${i*0.1}s`}>
+      <ol class="timeline">
+        {PARCOURS.map((t) => (
+          <li class="timeline-item">
             <div class="timeline-icon" aria-hidden="true" style={`background:${t.color}18;border-color:${t.color}40`}><span class="timeline-dot" style={`background:${t.color}`}></span></div>
             <div class="timeline-line" style={`background:${t.color}30`}></div>
             <div class="timeline-content glass-card">
               <span class="timeline-period" style={`color:${t.color}`}>{t.period}</span>
               <h3 class="timeline-role">{t.role}</h3>
               <p class="timeline-company">{t.company}</p>
-              <span class="timeline-domain" style={`color:${t.color};background:${t.color}14;border-color:${t.color}33`}>{t.domain}</span>
+              <p class="tl-fait">{t.fait}</p>
+              <p class="tl-garde"><span>Ce que j’en garde</span>{t.garde}</p>
+              {t.slug && <a class="tl-link" href={`/metiers/${t.slug}`}>Détail du poste</a>}
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
   <div class="divider-glow container"></div>
 
-  <!-- Valeurs -->
+  <!-- Méthode -->
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Valeurs</span>
-        <h2>Ce qui guide <span class="gradient-text">mon travail</span>, preuves à l’appui</h2>
+        <h2>Comment je <span class="gradient-text">mène un projet</span></h2>
+        <p class="ab-sub">Quatre étapes, dans cet ordre, avec à chaque fois un exemple tiré de mon parcours.</p>
       </div>
-      <div class="vals-grid">
-        {VALS.map((v, i) => (
-          <div class="val-card glass-card reveal" style={`transition-delay:${i*0.1}s`}>
-            <span class="val-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={ICON_PATHS[v.icon]} /></svg></span>
-            <h3 class="val-title">{v.title}</h3>
-            <p class="val-desc">{v.desc}</p>
-          </div>
+      <ol class="ab-steps">
+        {METHODE.map((m, i) => (
+          <li class="ab-step glass-card reveal">
+            <span class="ab-step-n" aria-hidden="true">{i + 1}</span>
+            <h3>{m.titre}</h3>
+            <p>{m.texte}</p>
+            <p class="ab-proof">{m.preuve}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
   <div class="divider-glow container"></div>
 
-  <!-- CTA contact -->
+  <!-- Contact -->
   <section class="section" style="padding-bottom:7rem">
     <div class="container container-sm">
       <div class="contact-cta glass-card" style="text-align:center;padding:4rem 3rem">
         <h2 style="font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:1rem">
-          Vous avez un projet ?<br/><span class="gradient-text">Parlons-en.</span>
+          Un projet à piloter, une équipe à former, une appli à lancer ?
         </h2>
-        <p style="color:var(--text-3);max-width:420px;margin:0 auto 2rem;line-height:1.8">
-          Que ce soit pour un projet de transformation, de formation ou de développement,
-          je réponds sous 24h.
+        <p style="color:var(--text-3);max-width:460px;margin:0 auto 2rem;line-height:1.8">
+          Décrivez-moi votre contexte : je réponds sous 24 h, avec une première idée concrète.
         </p>
         <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
           <a href="/contact" class="btn btn-primary">Envoyer un message</a>
-          <a href="https://www.linkedin.com/in/geraldpameole/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+          <a href="/cv" class="btn btn-secondary">Voir le CV</a>
         </div>
       </div>
     </div>
@@ -155,186 +190,90 @@ const ICON_PATHS: Record<string, string> = {
 </BaseLayout>
 
 <style>
-.about-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 7rem 0 5rem;
-  border-bottom: 1px solid var(--border);
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4rem;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-.hero-tagline {
-  font-family: var(--font-sans);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--text-1);
-  margin: .75rem 0 1.25rem;
-}
+.ab-hero { position: relative; overflow: hidden; padding: 7rem 0 5rem; border-bottom: 1px solid var(--border); }
+.ab-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+.ab-name { font-family: var(--font-sans); font-weight: 600; color: var(--violet-light); font-size: 1.05rem; }
+.ab-title { font-size: clamp(1.75rem, 3.8vw, 2.9rem); line-height: 1.14; margin: .6rem 0 1.4rem; max-width: 24ch; }
+.ab-lead { color: var(--text-2); font-size: 1.08rem; line-height: 1.8; max-width: 60ch; }
 .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
 
-.hero-stats-panel {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  overflow: hidden;
-  min-width: 300px;
-}
-.stat-item {
-  background: var(--bg-1);
-  padding: 1.75rem;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: .4rem;
-}
-.stat-num { font-family: var(--font-sans); font-size: 2.2rem; font-weight: 800; line-height: 1; }
-.stat-txt  { font-size: .78rem; color: var(--text-3); letter-spacing: .04em; }
+.ab-now { padding: 1.75rem; }
+.ab-now-h { font-family: var(--font-sans); font-weight: 700; color: var(--text-1); margin-bottom: 1rem; display: flex; align-items: center; gap: .55rem; }
+.ab-now-h::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,.15); }
+.ab-now dl { display: flex; flex-direction: column; gap: .9rem; }
+.ab-now dt { font-size: .78rem; color: var(--text-3); }
+.ab-now dd { color: var(--text-1); font-size: .93rem; line-height: 1.5; margin: .1rem 0 0; }
 
-/* Timeline */
-.timeline { display: flex; flex-direction: column; gap: 0; }
-.timeline-item {
-  display: grid;
-  grid-template-columns: 56px 24px 1fr;
-  gap: 0 1.25rem;
-  align-items: flex-start;
+/* Pourquoi je code */
+.ab-why-head { max-width: 720px; margin: 0 auto 3rem; text-align: center; }
+.ab-why-head p { color: var(--text-2); line-height: 1.8; margin-top: 1rem; font-size: 1.02rem; }
+.ab-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.ab-why-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; color: inherit; text-decoration: none; }
+.ab-why-shot { height: 190px; overflow: hidden; display: flex; justify-content: center; padding-top: 22px; }
+.ab-why-shot img { width: 52%; max-width: 190px; height: auto; align-self: flex-start; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.ab-why-shot.is-desk img { width: 88%; max-width: none; border-radius: 8px; }
+.ab-why-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+.ab-why-passion { font-size: .82rem; color: var(--violet-light); font-weight: 600; }
+.ab-why-body h3 { font-size: 1.08rem; color: var(--text-1); font-family: var(--font-sans); }
+.ab-why-body h3 span { color: var(--text-3); font-weight: 500; }
+.ab-why-body p:not(.ab-why-passion) { color: var(--text-3); font-size: .92rem; line-height: 1.7; }
+.ab-more { margin-top: auto; padding-top: .4rem; font-weight: 600; color: var(--violet-light); font-size: .9rem; }
+.ab-why-foot { text-align: center; color: var(--text-3); margin-top: 2rem; line-height: 1.7; }
+.ab-why-foot a, .ab-sub a { color: var(--violet-light); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ab-why-card { transition: transform .25s var(--ease-out), border-color .25s ease; }
+  .ab-why-card:hover, .ab-why-card:focus-visible { transform: translateY(-2px); border-color: rgba(145,94,255,.45); }
+  .ab-why-shot img { transition: transform .6s var(--ease-out); }
+  .ab-why-card:hover .ab-why-shot img { transform: translateY(-10px); }
 }
-.timeline-icon {
-  width: 56px; height: 56px;
-  border-radius: var(--r-lg);
-  border: 1px solid;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  flex-shrink: 0;
-  margin-top: .25rem;
-}
-.timeline-line {
-  width: 2px;
-  align-self: stretch;
-  margin: 0 auto;
-  min-height: 60px;
-}
+.ab-sub { color: var(--text-3); margin-top: .9rem; }
+
+/* Parcours */
+.timeline { display: flex; flex-direction: column; list-style: none; padding: 0; margin: 0 auto; max-width: 860px; }
+.timeline-item { display: grid; grid-template-columns: 56px 24px 1fr; gap: 0 1.25rem; align-items: flex-start; }
+.timeline-icon { width: 56px; height: 56px; border-radius: var(--r-lg); border: 1px solid; display: flex; align-items: center; justify-content: center; margin-top: .25rem; }
+.timeline-dot { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.timeline-line { width: 2px; align-self: stretch; margin: 0 auto; min-height: 60px; }
 @media (prefers-reduced-motion: no-preference) {
   .timeline.tl-ready .timeline-line { transform: scaleY(0); transform-origin: top; transition: transform .9s var(--ease-out); }
   .timeline.tl-ready .timeline-icon { opacity: .35; transition: opacity .4s ease, box-shadow .6s ease; }
-  .timeline.tl-ready .timeline-content { opacity: 0; transform: translateY(10px); transition: opacity .5s ease .15s, transform .5s var(--ease-out) .15s; }
+  .timeline.tl-ready .timeline-content { opacity: 0; transform: translateY(10px); transition: opacity .45s ease .1s, transform .45s var(--ease-out) .1s; }
   .timeline.tl-ready .timeline-item.tl-in .timeline-line { transform: scaleY(1); }
   .timeline.tl-ready .timeline-item.tl-in .timeline-icon { opacity: 1; box-shadow: 0 0 0 6px rgba(var(--accent-rgb), .08); }
   .timeline.tl-ready .timeline-item.tl-in .timeline-content { opacity: 1; transform: none; }
 }
-.timeline-content {
-  padding: 1.25rem 1.5rem;
-  margin-bottom: 1rem;
-}
-.timeline-period  { font-family: var(--font-mono); font-size: .78rem; font-weight: 700; }
-.timeline-role    { font-size: 1rem; font-weight: 700; color: var(--text-1); font-family: var(--font-sans); margin: .35rem 0 .2rem; }
-.timeline-company { font-size: .855rem; color: var(--text-3); }
-.timeline-domain  {
-  display: inline-block;
-  margin-top: .65rem;
-  padding: .2rem .65rem;
-  font-family: var(--font-mono);
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .02em;
-  border: 1px solid;
-  border-radius: var(--r-full);
-}
+.timeline-content { padding: 1.35rem 1.6rem; margin-bottom: 1rem; }
+.timeline-period  { font-family: var(--font-mono); font-size: .8rem; font-weight: 700; }
+.timeline-role    { font-size: 1.02rem; font-weight: 700; color: var(--text-1); font-family: var(--font-sans); margin: .35rem 0 .15rem; }
+.timeline-company { font-size: .86rem; color: var(--text-3); }
+.tl-fait  { color: var(--text-2); font-size: .93rem; line-height: 1.7; margin-top: .7rem; }
+.tl-garde { margin-top: .7rem; padding-left: .9rem; border-left: 2px solid rgba(145,94,255,.45); color: var(--text-1); font-size: .95rem; line-height: 1.6; font-style: italic; }
+.tl-garde span { display: block; font-style: normal; font-size: .76rem; color: var(--text-3); margin-bottom: .15rem; }
+.tl-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; color: var(--violet-light); font-weight: 600; font-size: .88rem; }
 
-/* Values */
-.vals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-.val-card { padding: 2rem; display: flex; flex-direction: column; gap: .75rem; }
-.val-icon  { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; color: var(--violet-light); background: rgba(145,94,255,.1); border: 1px solid rgba(145,94,255,.25); }
-.timeline-dot { width: 10px; height: 10px; border-radius: 50%; display: block; }
-.val-title { font-size: 1rem; font-weight: 700; color: var(--text-1); font-family: var(--font-sans); }
-.val-desc  { font-size: .875rem; color: var(--text-3); line-height: 1.7; }
+/* Méthode */
+.ab-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.ab-step { padding: 1.75rem 1.5rem; display: flex; flex-direction: column; gap: .7rem; }
+.ab-step-n { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-sans); font-weight: 700; color: var(--violet-light); background: rgba(145,94,255,.12); border: 1px solid rgba(145,94,255,.3); }
+.ab-step h3 { font-size: 1.05rem; color: var(--text-1); font-family: var(--font-sans); }
+.ab-step p { color: var(--text-3); font-size: .9rem; line-height: 1.7; }
+.ab-step .ab-proof { margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--border); color: var(--text-2); font-size: .86rem; }
 
-/* Testimonials */
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+@media (max-width: 1000px) {
+  .ab-steps { grid-template-columns: repeat(2, 1fr); }
+  .ab-why-grid { grid-template-columns: 1fr 1fr; }
 }
-.testimonial-card {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  position: relative;
+@media (max-width: 900px) {
+  .ab-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .ab-hero { padding: 6rem 0 3.5rem; }
 }
-.testimonial-quote-mark {
-  font-family: Georgia, serif;
-  font-size: 4rem;
-  line-height: 1;
-  color: var(--violet);
-  opacity: 0.6;
-  margin-bottom: -.75rem;
-  user-select: none;
-}
-.testimonial-text {
-  font-size: .9rem;
-  color: var(--text-2);
-  line-height: 1.8;
-  flex: 1;
-}
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-.testimonial-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(145, 94, 255, 0.15);
-  border: 1px solid rgba(145, 94, 255, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: .75rem;
-  font-weight: 700;
-  font-family: var(--font-mono);
-  color: var(--violet-light);
-  flex-shrink: 0;
-  letter-spacing: .04em;
-}
-.testimonial-meta {
-  display: flex;
-  flex-direction: column;
-  gap: .2rem;
-}
-.testimonial-name {
-  font-size: .9rem;
-  font-weight: 700;
-  color: var(--text-1);
-  font-family: var(--font-sans);
-}
-.testimonial-role {
-  font-size: .78rem;
-  color: var(--text-3);
-}
-
-@media(max-width:900px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-stats-panel { max-width: 400px; }
-}
-@media(max-width:640px) {
-  .vals-grid { grid-template-columns: 1fr; }
-  .testimonials-grid { grid-template-columns: 1fr; }
-  .hero-stats-panel { grid-template-columns: repeat(2, 1fr); }
-  .timeline-item { grid-template-columns: 44px 16px 1fr; }
+@media (max-width: 640px) {
+  .ab-why-grid, .ab-steps { grid-template-columns: 1fr; }
+  .timeline-item { grid-template-columns: 40px 14px 1fr; gap: 0 .8rem; }
+  .timeline-icon { width: 40px; height: 40px; }
+  .timeline-content { padding: 1.15rem 1.2rem; }
+  .contact-cta { padding: 2.5rem 1.5rem !important; }
+  .ab-why-head, .ab-why-foot { text-align: left; }
 }
 </style>
 
