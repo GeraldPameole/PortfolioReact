@@ -487,6 +487,12 @@ const shareEmail    = `mailto:?subject=${encodedTitle}&body=${encodedUrl}`;
   margin: 1.75rem 0;
   font-size: .88rem;
 }
+/* Téléphone : cellules plus serrées pour que les tableaux à 4 colonnes tiennent dans l'écran */
+@media (max-width: 600px) {
+  .prose-article :global(table) { font-size: .8rem; }
+  .prose-article :global(th),
+  .prose-article :global(td) { padding: .55rem .5rem !important; hyphens: auto; overflow-wrap: anywhere; }
+}
 .prose-article :global(th) {
   background: var(--bg-2);
   color: var(--text-1);
