@@ -123,7 +123,7 @@ function stars(n: number) {
     <div class="container">
       <div class="reading-cta reveal">
         <span class="section-label">À propos</span>
-        <h2 style="margin:.75rem 0">Pourquoi ces livres ?</h2>
+        <h2 style="margin:.75rem 0">Pourquoi ces livres&nbsp;?</h2>
         <p>
           Chaque ouvrage listé ici a eu un impact concret sur ma pratique professionnelle —
           une méthode adoptée, un projet transformé, une vision clarifiée.
@@ -260,6 +260,8 @@ function stars(n: number) {
 .reading-cta p  { color: var(--text-3); font-size: 1rem; line-height: 1.8; max-width: 520px; margin: 0 auto; }
 
 @media(max-width:640px) {
+  .reading-cta { padding: 2.25rem 1.25rem; }
+  .reading-cta .btn { max-width: 100%; white-space: normal; text-align: center; justify-content: center; }
   .books-grid { grid-template-columns: 1fr; }
   .book-cover { width: 65px; min-width: 65px; height: 90px; }
 }

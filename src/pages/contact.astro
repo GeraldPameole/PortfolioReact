@@ -247,7 +247,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 380px minmax(0, 1fr);
   gap: 2.5rem;
   align-items: flex-start;
 }
@@ -426,13 +426,19 @@ a.info-val:hover { color: var(--violet-light); }
 .success-msg p { font-size: .85rem; color: var(--text-3); margin: 0; line-height: 1.6; }
 
 @media(max-width:900px) {
-  .contact-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .info-col { order: 2; }
   .form-col { order: 1; }
 }
 @media(max-width:560px) {
   .field-row { grid-template-columns: 1fr; }
+  .form-card { padding: 1.75rem 1.25rem; }
+  .info-card, .faq-block { padding: 1.5rem 1.25rem; }
 }
+/* Les colonnes ne débordent jamais de la grille (sinon la carte part à droite sur téléphone) */
+.contact-grid > * { min-width: 0; }
+/* `display:flex` l'emportait sur l'attribut hidden : le message de succès s'affichait avant l'envoi */
+.success-msg[hidden] { display: none; }
 </style>
 
 <script>
