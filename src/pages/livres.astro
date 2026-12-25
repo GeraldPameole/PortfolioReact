@@ -1,21 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { CAT_MAP } from '../config/livres';
 
 const books = await getCollection('books');
 const sorted = books.sort((a, b) => (b.data.note ?? 0) - (a.data.note ?? 0));
 
 // Category mapping based on profession field
-const CAT_MAP: Record<string, string> = {
-  'developpement-web':        'Tech & Dev',
-  'developpement-personnel':  'Croissance personnelle',
-  'business':                 'Business & Stratégie',
-  'management':               'Leadership',
-  'entreprise-management':    'Leadership',
-  'productivite':             'Croissance personnelle',
-  'entrepreneuriat':          'Business & Stratégie',
-  'psychologie-marketing':    'Business & Stratégie',
-};
 const CATS = ['Tous', ...new Set(sorted.map(b => CAT_MAP[b.data.profession] ?? 'Autre'))];
 
 const ACCENT: Record<string, string> = {

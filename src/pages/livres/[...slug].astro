@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CAT_MAP } from '../../config/livres';
 import BackToTop from '../../components/BackToTop.astro';
 
 export async function getStaticPaths() {
@@ -13,12 +14,6 @@ export interface Props { book: CollectionEntry<'books'>; }
 const { book } = Astro.props;
 const { Content } = await book.render();
 
-const CAT_MAP: Record<string, string> = {
-  'developpement-web':        'Tech & Dev',
-  'developpement-personnel':  'Croissance personnelle',
-  'business':                 'Business & Stratégie',
-  'management':               'Leadership',
-};
 const ACCENT: Record<string, string> = {
   'Tech & Dev':           '#67e8f9',
   'Croissance personnelle':'#86efac',

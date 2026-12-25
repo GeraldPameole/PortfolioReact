@@ -11,6 +11,8 @@ export interface Realisation {
   image?: string;
   /** Capture haute (page entière) qui défile dans le cadre sur /realisations. */
   scrollImage?: string;
+  /** Hauteur de la capture ordinateur (largeur 1280), 800 par défaut */
+  imageHeight?: number;
   /** Format de la capture : écran de téléphone (portrait) ou d'ordinateur (paysage). */
   imageShape?: 'phone' | 'desktop';
   /** Étude de cas courte, affichée sur /realisations : le problème, les choix, ce que ça donne. */
@@ -78,6 +80,7 @@ export const REALISATIONS: Realisation[] = [
     ],
     stack: ['Expo (iOS, Android)', 'Next.js', 'Supabase', 'TypeScript'],
     image: '/images/realisations/marginalia.webp',
+    imageHeight: 1600,
     imageShape: 'desktop',
     bg: '#D9502E',
     fg: '#FBF8F3',

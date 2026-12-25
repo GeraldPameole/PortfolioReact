@@ -178,11 +178,16 @@ const DOMAINS = [...new Set(articles.map((a: any) => a.data.domain).filter(Boole
   margin-top: 3rem;
   padding-bottom: 1rem;
 }
-.page-btn {
+/* Boutons créés par le script : :global pour que le style s'applique */
+.pagination :global(.page-btn) {
   font-family: var(--font-sans);
   font-size: .82rem;
   font-weight: 600;
-  min-width: 2.2rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: .38rem .7rem;
   border-radius: var(--r-full);
   border: 1px solid var(--border);
@@ -192,11 +197,16 @@ const DOMAINS = [...new Set(articles.map((a: any) => a.data.domain).filter(Boole
   transition: all .18s;
   line-height: 1;
 }
-.page-btn:hover:not(:disabled) { color: var(--text-1); border-color: var(--border-bright); }
-.page-btn.active { background: rgba(145,94,255,.15); border-color: rgba(145,94,255,.4); color: var(--violet-light); }
-.page-btn:disabled { opacity: .35; cursor: default; }
-.page-btn.prev-next { padding: .38rem 1rem; }
-.page-ellipsis {
+.pagination :global(.page-btn:hover:not(:disabled)) { color: var(--text-1); border-color: var(--border-bright); }
+.pagination :global(.page-btn.active) { background: rgba(145,94,255,.15); border-color: rgba(145,94,255,.4); color: var(--violet-light); }
+.pagination :global(.page-btn:disabled) { opacity: .35; cursor: default; }
+.pagination :global(.page-btn.prev-next) { padding: .38rem 1rem; }
+@media (max-width: 480px) {
+  .pagination { gap: .3rem; }
+  .pagination :global(.pn-word) { display: none; }
+  .pagination :global(.page-btn.prev-next) { padding: .38rem .7rem; }
+}
+.pagination :global(.page-ellipsis) {
   font-size: .82rem;
   color: var(--text-3);
   padding: .38rem .2rem;
@@ -312,9 +322,17 @@ const DOMAINS = [...new Set(articles.map((a: any) => a.data.domain).filter(Boole
     function makeBtn(label, page, extraClass, disabled, active) {
       var btn = document.createElement('button');
       btn.className = 'page-btn' + (extraClass ? ' ' + extraClass : '') + (active ? ' active' : '');
-      btn.textContent = label;
       btn.disabled = !!disabled;
-      btn.setAttribute('aria-label', 'Page ' + page);
+      if (extraClass === 'prev-next') {
+        // Flèche toujours visible, mot masqué sur téléphone
+        var prev = page < currentPage;
+        btn.innerHTML = prev ? '←<span class="pn-word"> Précédent</span>' : '<span class="pn-word">Suivant </span>→';
+        btn.setAttribute('aria-label', prev ? 'Page précédente' : 'Page suivante');
+      } else {
+        btn.textContent = label;
+        btn.setAttribute('aria-label', 'Page ' + page);
+        if (active) btn.setAttribute('aria-current', 'page');
+      }
       if (!disabled) {
         btn.addEventListener('click', function () {
           currentPage = page;

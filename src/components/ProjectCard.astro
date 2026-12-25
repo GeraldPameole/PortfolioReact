@@ -8,10 +8,10 @@ const { project: p, detailed = false } = Astro.props;
   <div class="pc-visual" style={`background:${p.bg};color:${p.fg};view-transition-name:rz-${p.slug}`}>
     {p.image
       ? (p.imageShape === 'desktop'
-          ? <img class="pc-shot pc-shot-desktop" src={p.image} alt={`${p.name} sur ordinateur`} width="1280" height="800" loading="lazy" decoding="async" />
+          ? <img class="pc-shot pc-shot-desktop" src={p.image} alt={`Écran de l’appli ${p.name} sur ordinateur`} width="1280" height={p.imageHeight ?? 800} loading="lazy" decoding="async" />
           : (detailed && p.scrollImage
-              ? <img class="pc-shot pc-shot-tall" src={p.scrollImage} alt={`Page d'accueil de ${p.name} sur téléphone`} width="600" height="3000" loading="lazy" decoding="async" />
-              : <img class="pc-shot" src={p.image} alt={`Écran d'accueil de ${p.name} sur téléphone`} width="300" height="600" loading="lazy" decoding="async" />))
+              ? <img class="pc-shot pc-shot-tall" src={p.scrollImage} alt={`Trois écrans de l’appli ${p.name} sur téléphone`} width="600" height="3000" loading="lazy" decoding="async" />
+              : <img class="pc-shot" src={p.image} alt={`Écran de l’appli ${p.name} sur téléphone`} width="300" height="600" loading="lazy" decoding="async" />))
       : <span class="pc-wordmark">{p.name}</span>}
   </div>
   <div class="pc-body">
