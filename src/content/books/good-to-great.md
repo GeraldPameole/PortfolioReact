@@ -14,7 +14,7 @@ relatedContent:
     url: "/blog/leadership-management/importance-leadership"
     type: "article"
   - title: "Management hybride : Défis et opportunités pour les leaders"
-    url: "/articles/management-hybride-defis-opportunites"
+    url: "/blog/leadership-management/management-hybride-defis-opportunites"
     type: "article"
   - title: "Zero to One"
     url: "/livres/zero-to-one"

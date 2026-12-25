@@ -30,7 +30,7 @@ interface Props {
 const {
   title,
   description = "Gérald Paméole — je pilote des projets et je sais les coder. 20 ans entre télécom, formation, commercial et développement web.",
-  image = "/images/profile.jpg",
+  image = "/images/og-gerald-pameole.jpg",
   keywords = "chef de projet, transformation digitale, management, formation, télécom, portfolio",
   type = "website",
   jsonLd,
@@ -51,7 +51,9 @@ const personSchema = {
 };
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://geraldpameole.vercel.app');
-const pageTitle = `${title} | Gérald Paméole`;
+// Google coupe vers 60-65 caractères : le nom n'est ajouté que s'il tient, sinon le titre seul
+const SUFFIX = ' | Gérald Paméole';
+const pageTitle = title.length + SUFFIX.length <= 65 ? `${title}${SUFFIX}` : title;
 ---
 
 <!DOCTYPE html>

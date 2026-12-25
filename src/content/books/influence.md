@@ -11,7 +11,7 @@ keywords: "psychologie sociale, persuasion, influence, marketing, comportement h
 note: 4.8
 relatedContent:
   - title: "Email Marketing : Comment la Personnalisation Augmente les Conversions"
-    url: "/articles/email-marketing-personnalisation"
+    url: "/blog/marketing-communication/email-marketing-personnalisation"
     type: "article"
   - title: "Négocier son Salaire : Techniques Avancées qui Fonctionnent"
     url: "/blog/developpement-commercial/negocier-salaire-techniques-avancees"

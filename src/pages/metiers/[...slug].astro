@@ -41,7 +41,7 @@ const accentStyle = `--accent:${accent.color};--accent-rgb:${accent.rgb}`;
 
     {img && (
       <div class="hero-image-wrap">
-        <img src={img} alt={img_alt ?? title} class="hero-image" fetchpriority="high" decoding="async" />
+        <img src={img} alt={img_alt ?? title} class="hero-image" width="800" height="500" fetchpriority="high" decoding="async" />
         <div class="hero-image-overlay"></div>
       </div>
     )}
@@ -382,6 +382,25 @@ const accentStyle = `--accent:${accent.color};--accent-rgb:${accent.rgb}`;
 }
 .back-btn:hover { color: var(--text-1); }
 
+/* Ordinateur : l'illustration entière à droite du titre (au lieu d'un fond rogné derrière le texte) */
+@media(min-width:901px) {
+  .project-hero { min-height: 420px; }
+  .hero-image-wrap {
+    inset: auto;
+    top: calc(50% + 36px);
+    right: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem));
+    transform: translateY(-50%);
+    width: min(38vw, 460px);
+    aspect-ratio: 8 / 5;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid rgba(var(--accent-rgb), 0.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .hero-image { object-fit: contain; opacity: 1; }
+  .hero-image-overlay { display: none; }
+  .hero-content > * { max-width: calc(100% - min(38vw, 460px) - 3rem); }
+}
 /* Téléphone et tablette : l'illustration entière, ajustée à sa place au-dessus du titre, au lieu de passer sous le texte */
 @media(max-width:900px) {
   .project-hero { min-height: 0; justify-content: flex-start; }

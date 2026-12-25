@@ -25,6 +25,13 @@ const { project: p, detailed = false } = Astro.props;
         {p.details.map((d) => <li>{d}</li>)}
       </ul>
     )}
+    {detailed && p.caseStudy && (
+      <dl class="pc-case">
+        <div><dt>Le problème</dt><dd>{p.caseStudy.probleme}</dd></div>
+        <div><dt>Mes choix</dt><dd>{p.caseStudy.choix}</dd></div>
+        <div><dt>Ce que ça donne</dt><dd>{p.caseStudy.resultat}</dd></div>
+      </dl>
+    )}
     <p class="pc-stack">{p.stack.join(' · ')}</p>
     <div class="pc-links">
       {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" class="pc-link">Ouvrir {p.name}<span class="sr-only"> (nouvel onglet)</span></a>}
@@ -77,6 +84,9 @@ const { project: p, detailed = false } = Astro.props;
 .pc-tag { color: var(--text-3); font-weight: 500; }
 .pc-status { font-size: .8rem; color: var(--text-3); border: 1px solid var(--border); border-radius: var(--r-full); padding: .15rem .65rem; white-space: nowrap; }
 .pc-live { color: var(--green); border-color: rgba(0,245,160,.3); }
+.pc-case { margin: .4rem 0 .2rem; display: grid; gap: .85rem; border-left: 2px solid rgba(var(--accent-rgb), .45); padding-left: 1rem; }
+.pc-case dt { font-family: var(--font-sans); font-weight: 600; font-size: .92rem; color: var(--text-1); margin-bottom: .2rem; }
+.pc-case dd { margin: 0; color: var(--text-2); font-size: .93rem; line-height: 1.6; }
 .pc-desc { margin: 0; color: var(--text-2); line-height: 1.65; font-size: .98rem; }
 .pc-details { list-style: disc; margin: .25rem 0 0; padding-left: 1.1rem; color: var(--text-3); line-height: 1.7; font-size: .95rem; }
 .pc-stack { margin: 0; color: var(--text-3); font-size: .88rem; }

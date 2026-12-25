@@ -12,6 +12,21 @@
       "permanent": true
     },
     {
+      "source": "/books/:slug",
+      "destination": "/livres/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/books",
+      "destination": "/livres/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/themes/:theme",
+      "destination": "/domaines/",
+      "permanent": true
+    },
+    {
       "source": "/blog/developpement-web/frameworks-javascript-analyse-2024",
       "destination": "/blog/developpement-web/frameworks-javascript-2026/",
       "permanent": true
@@ -80,6 +95,33 @@
       "source": "/projets/:slug*",
       "destination": "/metiers/:slug*",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
     }
   ]
 }

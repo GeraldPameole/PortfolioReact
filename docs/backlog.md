@@ -4,6 +4,8 @@
 
 Format : `[priorité] · [impact] · [effort] — Titre — note`.
 
+> **Audit du 25 décembre 2026** : voir [`audit-2026-12-25.md`](audit-2026-12-25.md) — 15 corrections classées et 7 propositions, à traiter en priorité.
+
 ## 🔴 Priorité 1 — Actions externes à faire (hors-code)
 
 | Tâche | Impact | Effort | Statut |

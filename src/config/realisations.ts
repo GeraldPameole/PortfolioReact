@@ -11,6 +11,8 @@ export interface Realisation {
   image?: string;
   /** Format de la capture : écran de téléphone (portrait) ou d'ordinateur (paysage). */
   imageShape?: 'phone' | 'desktop';
+  /** Étude de cas courte, affichée sur /realisations : le problème, les choix, ce que ça donne. */
+  caseStudy?: { probleme: string; choix: string; resultat: string };
   /** Couleurs de la vignette quand il n'y a pas de capture. */
   bg: string;
   fg: string;
@@ -29,6 +31,11 @@ export const REALISATIONS: Realisation[] = [
       'Fonctionne hors ligne, sans compte : les données restent sur le téléphone.',
     ],
     stack: ['JavaScript', 'PWA', 'Service worker', 'Vercel'],
+    caseStudy: {
+      probleme: 'Les applis de sport et de nutrition sont séparées, demandent un compte et ignorent la cuisine antillaise. Résultat : on jongle entre trois outils et on abandonne.',
+      choix: 'Une seule appli web installable, sans serveur ni compte. Les besoins sont calculés sur le téléphone (formule de Mifflin-St Jeor, perte de 0,5 à 1 % du poids par semaine au plus), et tout fonctionne hors ligne.',
+      resultat: '26 scénarios de tests automatisés (calculs, menus, affichage téléphone, tablette et ordinateur, accessibilité) passent avant chaque mise en ligne. Aucune donnée personnelle ne quitte le téléphone.',
+    },
     url: 'https://cap92.vercel.app/accueil.html',
     image: '/images/realisations/miamove.webp',
     bg: '#FF8A1F',
@@ -45,6 +52,11 @@ export const REALISATIONS: Realisation[] = [
       'Gratuit, sans compte et sans publicité.',
     ],
     stack: ['JavaScript', 'Web Audio', 'Web MIDI', 'PWA', 'Vercel'],
+    caseStudy: {
+      probleme: 'Seul devant un piano, on ne sait pas si on joue juste ni quoi travailler ensuite. Les méthodes en ligne sont payantes ou se limitent à des vidéos.',
+      choix: 'L’appli écoute le jeu (micro ou clavier MIDI) et corrige note à note. Un programme de 12 mois découpé en séances de 10 minutes, avec des objectifs et des récompenses pour garder le rythme.',
+      resultat: 'Un parcours complet : cours, accords, morceaux à jouer et jeu libre. Un contrôle automatique vérifie chaque cours et chaque morceau avant la mise en ligne.',
+    },
     url: 'https://pianimo.vercel.app',
     image: '/images/realisations/pianimo.webp',
     bg: '#1E1B4B',
