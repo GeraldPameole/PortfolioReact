@@ -1,7 +1,7 @@
 ---
 title: "IA et métiers en 2026 : les tâches changent avant les emplois"
 description: "Ce que disent les études de l'automne 2026 (France Travail, OCDE, Goldman Sachs) sur l'IA au travail : peu de licenciements, moins d'embauches de débutants, et des métiers qui se recomposent tâche par tâche."
-publishDate: "2026-12-26"
+publishDate: "2026-12-25"
 type: article
 domain: transformation-digitale
 image: "/images/themes/ia.webp"
