@@ -108,15 +108,15 @@ On entend souvent que « le niveau baisse », voire que nous deviendrions moins 
 
 ### Aux États-Unis : une montée, puis un repli
 
-Les États-Unis testent leurs élèves de 13 ans avec les mêmes épreuves depuis le début des années 1970, ce qui permet de suivre l'évolution sur un demi-siècle. En mathématiques, ils ont gagné 21 points entre 1978 et 2012, puis en ont perdu 14 jusqu'en 2023. En lecture, ils sont revenus presque à leur point de départ.
+Les États-Unis testent leurs élèves de 13 ans avec les mêmes épreuves depuis le début des années 1970, ce qui permet de suivre l'évolution sur un demi-siècle. En mathématiques, ils ont gagné 21 points entre 1978 et 2012, puis en ont perdu 14 jusqu'en 2023 ([résultats 2023](https://www.nationsreportcard.gov/highlights/ltt/2023/)). En lecture, ils sont revenus presque à leur point de départ.
 
-Autrement dit, une génération entière de progrès a été en grande partie effacée en une dizaine d'années. Le signal n'est pas pour autant uniformément négatif : en 2025, le niveau est stable, et celui des élèves de 9 ans remonte.
+Autrement dit, une génération entière de progrès a été en grande partie effacée en une dizaine d'années. Le signal n'est pas pour autant uniformément négatif : en 2025, le niveau est stable, et celui des élèves de 9 ans remonte ([résultats 2025](https://nationsreportcard.gov/ltt/2025/)).
 
 ### En Norvège : le gain de QI effacé
 
 Au XXe siècle, les scores aux tests de QI ont progressé d'environ trois points tous les dix ans dans de nombreux pays. On appelle ce phénomène l'« effet Flynn », du nom du chercheur qui l'a mis en évidence. On l'attribue à de meilleures conditions de vie : alimentation, santé, scolarisation plus longue, environnement plus stimulant.
 
-En Norvège, où tous les jeunes hommes passaient un test lors du service militaire, les chercheurs disposent de données exceptionnelles. La moyenne passe de 99,5 pour les conscrits nés en 1962 à 102,3 pour ceux nés en 1975, puis retombe à 99,4 pour ceux nés en 1989.
+En Norvège, où tous les jeunes hommes passaient un test lors du service militaire, les chercheurs disposent de données exceptionnelles sur trente générations, nées de 1962 à 1991. [Leur étude](https://pubmed.ncbi.nlm.nih.gov/29891660/) montre que les scores montent jusqu'aux générations nées au milieu des années 1970, puis redescendent : chez les plus jeunes, le gain accumulé est en grande partie effacé.
 
 Le résultat le plus instructif est ailleurs : la baisse s'observe aussi **entre frères d'une même famille**. Les frères partagent largement leurs gènes et leur milieu familial ; si le cadet obtient en moyenne un score plus faible que l'aîné, la cause ne peut pas être génétique. Elle est à chercher dans l'**environnement** qui a changé entre leurs deux enfances. L'étude ne tranche pas entre les causes possibles (école, médias, santé), mais elle écarte l'idée d'un déclin biologique.
 
@@ -124,14 +124,14 @@ Le résultat le plus instructif est ailleurs : la baisse s'observe aussi **entre
 
 | Indicateur | Avant | Après | Source |
 |---|---|---|---|
-| Élèves de CM2 qui réussissent une addition | 90 % (1987) | 69 % (2017) | DEPP |
-| Élèves de CM2 qui réussissent une division | 74 % (1987) | 37 % (2017) | DEPP |
-| Français lisant 20 livres ou plus par an | 28 % (1973) | 15 % (2018) | Ministère de la Culture |
-| Adultes en difficulté face à un texte écrit | 22 % (2012) | 28 % (2023) | OCDE et Dares |
+| Élèves de CM2 qui réussissent une addition | 90 % (1987) | 69 % (2017) | [DEPP](https://www.education.gouv.fr/l-evolution-des-performances-en-calcul-des-eleves-de-cm2-trente-ans-d-intervalle-1987-2017-11978) |
+| Élèves de CM2 qui réussissent une division | 74 % (1987) | 37 % (2017) | [DEPP](https://www.education.gouv.fr/l-evolution-des-performances-en-calcul-des-eleves-de-cm2-trente-ans-d-intervalle-1987-2017-11978) |
+| Français lisant 20 livres ou plus par an | 28 % (1973) | 15 % (2018) | [Ministère de la Culture, via Livres Hebdo](https://www.livreshebdo.fr/article/lecture-ce-qui-change-en-50-ans) |
+| Adultes en difficulté face à un texte écrit | 22 % (2012) | 28 % (2023) | [OCDE et Dares, via Vie publique](https://www.vie-publique.fr/en-bref/296577-supports-numeriques-pres-dun-quart-des-adultes-en-difficulte) |
 
 Les chiffres français vont dans le même sens. La réussite à une division posée en CM2 a été divisée par deux en trente ans. La part de grands lecteurs a presque diminué de moitié en quarante-cinq ans. Et plus d'un adulte sur quatre a aujourd'hui des difficultés à comprendre un texte écrit.
 
-À 15 ans, les élèves français ont encore perdu 18 points en lecture et 16 en mathématiques entre les enquêtes PISA 2022 et 2025. Le mouvement dépasse largement la France : en dix ans, la moyenne des pays de l'OCDE (Organisation de coopération et de développement économiques) a perdu 28 points en lecture et 22 en mathématiques.
+À 15 ans, les élèves français ont encore perdu 18 points en lecture et 16 en mathématiques entre les enquêtes PISA 2022 et 2025 ([résultats publiés en septembre 2026](https://www.vousnousils.fr/2026/09/08/pisa-2025-la-france-recule-encore-704367)). Le mouvement dépasse largement la France : en dix ans, la moyenne des pays de l'OCDE (Organisation de coopération et de développement économiques) a perdu 28 points en lecture et 22 en mathématiques, soit environ un an et demi d'apprentissage en lecture ([OCDE](https://www.oecd.org/en/about/news/press-releases/2026/09/pisa-2025-students-reading-and-mathematics-performance-declined-sharply-across-the-oecd.html)).
 
 ### Comment lire ces chiffres
 
@@ -153,11 +153,11 @@ Les premières études sérieuses sur l'IA et l'apprentissage commencent à para
 | Turquie, près de 1 000 lycéens | Chatbot classique | +48 % | −17 % |
 | Turquie, même essai | Tuteur conçu pour guider | +127 % | Égal au groupe sans IA |
 | Chine, plus de 25 000 élèves | Usage libre | +18 % aux devoirs | −20 % après six mois |
-| États-Unis, 210 étudiants | Surtout pour se faire expliquer | Non mesuré | +6,3 points de bonnes réponses |
+| États-Unis, 211 étudiants | Surtout pour se faire expliquer | Non mesuré | +7,2 points de bonnes réponses juste après, +3,9 une semaine plus tard |
 
 ### Ce que montre l'expérience turque
 
-L'étude menée en Turquie est la plus parlante, parce qu'elle compare deux outils dans un même essai.
+[L'étude menée en Turquie](https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education) est la plus parlante, parce qu'elle compare deux outils dans un même essai.
 
 Avec un **chatbot classique**, les lycéens réussissent bien mieux leurs exercices (+48 %). Mais lors de l'examen, sans IA, ils font moins bien (−17 %) que les élèves qui n'avaient jamais utilisé l'outil. L'explication est simple : le chatbot donnait les réponses. Les élèves ont réussi les exercices sans faire le travail qui les aurait fait apprendre.
 
@@ -167,9 +167,9 @@ La leçon dépasse l'école : **ce n'est pas l'IA qui pose problème, c'est la m
 
 ### Ce que confirment les études chinoise et américaine
 
-En Chine, sur plus de 25 000 élèves laissés libres de leur usage, les devoirs s'améliorent (+18 %) mais les résultats baissent nettement six mois plus tard (−20 %). 81 % des utilisateurs se comportent comme s'ils sous-traitaient leurs devoirs à l'IA, c'est-à-dire qu'ils lui font produire le travail au lieu de s'en servir pour le comprendre. C'est ce groupe qui explique l'essentiel de la perte.
+[En Chine](https://cepr.org/voxeu/columns/generative-ai-learning-penalty-secondary-school), sur plus de 25 000 élèves laissés libres de leur usage, les devoirs s'améliorent (+18 %) mais les résultats baissent nettement six mois plus tard (−20 %). 81 % des utilisateurs se comportent comme s'ils sous-traitaient leurs devoirs à l'IA, c'est-à-dire qu'ils lui font produire le travail au lieu de s'en servir pour le comprendre. C'est ce groupe qui explique l'essentiel de la perte.
 
-Aux États-Unis, l'essai mené auprès de 210 étudiants montre l'autre face. Ceux-ci utilisaient surtout l'IA pour se faire **expliquer** des notions, et non pour obtenir des réponses. Résultat : 6,3 points de bonnes réponses en plus, un gain qui tient encore une semaine après.
+Aux États-Unis, [l'essai mené auprès de 211 étudiants](https://arxiv.org/abs/2607.08849) montre l'autre face. Ceux-ci utilisaient le plus souvent l'IA pour se faire **expliquer** des notions, et non pour lui faire rédiger leur travail. Résultat : 7,2 points de bonnes réponses en plus au test passé juste après, sans IA, et un gain plus faible (3,9 points) qui subsiste une semaine plus tard.
 
 ### L'illusion de savoir
 
@@ -187,7 +187,7 @@ Si l'on prolonge ces tendances, la conséquence centrale est un **déplacement d
 
 ### Au travail, le premier barreau de l'échelle s'affaiblit
 
-Aux États-Unis, l'emploi des 22-25 ans dans les métiers très exposés à l'IA se situe environ 19 % en dessous du niveau qu'il aurait atteint s'il avait suivi celui des métiers peu exposés. Les salariés expérimentés, eux, ne montrent pas d'écart comparable. Les chercheurs de Stanford qui ont mené l'étude y voient un signal précoce, pas la preuve d'un lien de cause à effet.
+Aux États-Unis, [l'emploi des 22-25 ans](https://digitaleconomy.stanford.edu/news/canariesaug26/) dans les métiers très exposés à l'IA se situe environ 19 % en dessous du niveau qu'il aurait atteint s'il avait suivi celui des métiers peu exposés. Les salariés expérimentés, eux, ne montrent pas d'écart comparable. Les chercheurs de Stanford qui ont mené l'étude y voient un signal précoce, pas la preuve d'un lien de cause à effet.
 
 Le risque est celui d'une chaîne rompue. Dans presque tous les métiers, **on devient expert en traitant d'abord des cas simples** : les premiers dossiers, les pannes courantes, les demandes répétitives. Ce sont ces cas qui forment le jugement, parce qu'on y apprend à reconnaître ce qui est normal et ce qui ne l'est pas. Si la machine prend en charge ces cas simples, l'entreprise économise aujourd'hui, mais elle manquera d'experts dans quinze ans, faute d'avoir laissé les débutants apprendre.
 
@@ -262,11 +262,12 @@ Pendant cinquante ans, l'enjeu a été de donner à tous l'accès au savoir. Cet
 
 **Sources**
 
-- Bratsberg et Rogeberg, *Flynn effect and its reversal are both environmentally caused*, PNAS, 2018.
-- Bastani et al., *Generative AI without guardrails can harm learning*, PNAS, 2025.
-- Strömberg et al., *The generative AI learning penalty*, CEPR, 2026.
-- Contractor et Reyes, *Experimental evidence on the learning impact of generative AI*, 2026.
-- Brynjolfsson, Chandar et Chen, *Canaries in the coal mine?*, Stanford, révisé en août 2026.
-- Évaluations nationales des élèves aux États-Unis (NAEP, élèves de 13 ans, 1971-2023).
-- France : DEPP (calcul en CM2), ministère de la Culture (pratiques de lecture), OCDE et Dares (compétences des adultes), enquêtes PISA 2022 et 2025.
+- Bratsberg et Rogeberg, [*Flynn effect and its reversal are both environmentally caused*](https://pubmed.ncbi.nlm.nih.gov/29891660/), PNAS, 2018.
+- Bastani et al., [*Generative AI without guardrails can harm learning*](https://papers.ssrn.com/abstract=4895486), PNAS, 2025.
+- Strömberg, Lei et Wu, [*The generative AI learning penalty*](https://cepr.org/voxeu/columns/generative-ai-learning-penalty-secondary-school), CEPR, 2026.
+- Contractor et Reyes, [*Experimental evidence on the learning impact of generative AI*](https://arxiv.org/abs/2607.08849), 2026.
+- Brynjolfsson, Chandar et Chen, [*Canaries in the coal mine?*](https://digitaleconomy.stanford.edu/news/canariesaug26/), Stanford, révisé en août 2026.
+- NAEP, évaluations à long terme des élèves américains : [2023](https://www.nationsreportcard.gov/highlights/ltt/2023/) et [2025](https://nationsreportcard.gov/ltt/2025/).
+- France : [DEPP, calcul en CM2 (1987-2017)](https://www.education.gouv.fr/l-evolution-des-performances-en-calcul-des-eleves-de-cm2-trente-ans-d-intervalle-1987-2017-11978) ; [pratiques de lecture 1973-2018](https://www.livreshebdo.fr/article/lecture-ce-qui-change-en-50-ans) ; [compétences des adultes 2012-2023](https://www.vie-publique.fr/en-bref/296577-supports-numeriques-pres-dun-quart-des-adultes-en-difficulte).
+- OCDE, [PISA 2025](https://www.oecd.org/en/about/news/press-releases/2026/09/pisa-2025-students-reading-and-mathematics-performance-declined-sharply-across-the-oecd.html).
 - Ference Marton et Roger Säljö (1976) ; Robert Bjork, sur les « difficultés désirables ».
