@@ -108,7 +108,7 @@ const empty = 5 - full - (half ? 1 : 0);
             <div class="related-list">
               {book.data.relatedContent.map((r: any) => (
                 <a href={r.url} class="related-link">
-                  <span class="related-type">{r.type ?? 'article'}</span>
+                  <span class="related-type">{r.type === 'book' ? 'Livre' : 'Article'}</span>
                   {r.title}
                 </a>
               ))}
@@ -245,6 +245,15 @@ const empty = 5 - full - (half ? 1 : 0);
 .book-article :global(ol) { color: var(--text-2); margin-bottom: 1rem; padding-left: 1.5rem; }
 .book-article :global(li) { margin-bottom: .45rem; line-height: 1.7; }
 .book-article :global(strong) { color: var(--text-1); font-weight: 600; }
+/* Liens du texte (dont « Lectures complémentaires ») : lisibles sur fond sombre */
+.book-article :global(a) {
+  color: var(--cyan-light); font-weight: 600;
+  text-decoration: underline; text-decoration-color: rgba(103,232,249,.35);
+  text-underline-offset: 3px; text-decoration-thickness: 1px;
+  transition: color .15s, text-decoration-color .15s;
+}
+.book-article :global(a:hover) { color: var(--text-1); text-decoration-color: currentColor; }
+.book-article :global(em a), .book-article :global(a em) { font-style: italic; }
 .book-article :global(blockquote) {
   border-left: 3px solid var(--violet);
   padding: .75rem 1.5rem;

@@ -10,10 +10,10 @@ amazonLink: "https://www.amazon.fr/Atomic-Habits-Proven-Build-Break/dp/073521129
 keywords: "habitudes, développement personnel, productivité, changement comportemental, auto-amélioration, psychologie, performance, discipline"
 note: 4.9
 relatedContent:
-  - title: "L'Apprentissage Continu: Stratégie Clé pour l'Évolution Professionnelle"
+  - title: "Pourquoi la formation ponctuelle ne suffit plus — créer une culture apprenante"
     url: "/blog/formation/apprentissage-continu-developpement-competences"
     type: "article"
-  - title: "Réussir sa Reconversion Professionnelle en 2024"
+  - title: "Reconversion professionnelle réussie : les trois phases qui font la différence"
     url: "/blog/reconversion-carriere/reconversion-professionnelle-reussie"
     type: "article"
   - title: "Deep Work"
@@ -34,10 +34,10 @@ Ce livre est essentiel pour quiconque cherche à améliorer sa vie professionnel
 
 ## Lectures complémentaires recommandées
 
-Si vous avez apprécié "Atomic Habits", ces ressources pourraient vous intéresser :
+Si vous avez apprécié *Atomic Habits*, ces ressources pourraient vous intéresser :
 
-- [L'Apprentissage Continu: Stratégie Clé pour l'Évolution Professionnelle](/blog/formation/apprentissage-continu-developpement-competences) - Comment appliquer les principes des habitudes atomiques à l'acquisition de compétences
-- [Réussir sa Reconversion Professionnelle en 2024](/blog/reconversion-carriere/reconversion-professionnelle-reussie) - Utiliser les micro-habitudes pour faciliter une transition de carrière
-- [Deep Work](/livres/deep-work) - Combiner concentration profonde et habitudes atomiques pour une productivité maximale
+- [Pourquoi la formation ponctuelle ne suffit plus — créer une culture apprenante](/blog/formation/apprentissage-continu-developpement-competences) — comment appliquer les principes des habitudes atomiques à l'acquisition de compétences
+- [Reconversion professionnelle réussie : les trois phases qui font la différence](/blog/reconversion-carriere/reconversion-professionnelle-reussie) — utiliser les micro-habitudes pour faciliter une transition de carrière
+- *[Deep Work](/livres/deep-work)* — combiner concentration profonde et habitudes atomiques pour une productivité maximale
 
 **Note des lecteurs : 4.9/5** - Un livre qui a transformé la vision du développement personnel pour des millions de lecteurs

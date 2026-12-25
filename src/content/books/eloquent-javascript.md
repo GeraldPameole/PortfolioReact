@@ -35,10 +35,10 @@ La troisième édition mise à jour intègre les évolutions récentes du langag
 
 ## Lectures complémentaires recommandées
 
-Si vous avez apprécié "Eloquent JavaScript", ces ressources pourraient vous intéresser :
+Si vous avez apprécié *Eloquent JavaScript*, ces ressources pourraient vous intéresser :
 
-- [Frameworks JavaScript en 2026 : adopter ou attendre](/blog/developpement-web/frameworks-javascript-2026) - Pour appliquer vos connaissances JavaScript dans un framework moderne
-- [PWA en 2026 : quand c'est pertinent, quand ce ne l'est pas](/blog/developpement-web/progressive-web-apps-2026) - Pour créer des applications web installables et offline avec JavaScript
-- [Clean Code](/livres/clean-code) - Pour perfectionner vos compétences d'écriture de code de qualité
+- [Frameworks JavaScript en 2026 : adopter ou attendre](/blog/developpement-web/frameworks-javascript-2026) — pour appliquer vos connaissances JavaScript dans un framework moderne
+- [PWA en 2026 : quand c'est pertinent, quand ce ne l'est pas](/blog/developpement-web/progressive-web-apps-2026) — pour créer des applications web installables et offline avec JavaScript
+- *[Clean Code](/livres/clean-code)* — pour perfectionner vos compétences d'écriture de code de qualité
 
 **Note des lecteurs : 4.8/5** - Un ouvrage qui transforme la façon dont vous concevez la programmation JavaScript

@@ -13,7 +13,7 @@ relatedContent:
   - title: "Frameworks JavaScript en 2026 : adopter ou attendre"
     url: "/blog/developpement-web/frameworks-javascript-2026"
     type: "article"
-  - title: "Accessibilité Web en 2024 : Guide Pratique pour Développeurs"
+  - title: "Accessibilité web en pratique : les quatre corrections qui comptent vraiment"
     url: "/blog/developpement-web/web-accessibilite-guide-pratique"
     type: "article"
   - title: "Atomic Habits"
@@ -35,10 +35,10 @@ Ce livre transforme non seulement la qualité du code que vous écrivez, mais é
 
 ## Lectures complémentaires recommandées
 
-Si vous avez apprécié "Clean Code", ces ressources pourraient vous intéresser :
+Si vous avez apprécié *Clean Code*, ces ressources pourraient vous intéresser :
 
-- [Frameworks JavaScript en 2026 : adopter ou attendre](/blog/developpement-web/frameworks-javascript-2026) - Pour appliquer les principes de code propre aux frameworks modernes
-- [Accessibilité Web en 2024 : Guide Pratique](/blog/developpement-web/web-accessibilite-guide-pratique) - L'accessibilité est un aspect essentiel d'un code propre et bien structuré
-- [Atomic Habits](/livres/atomic-habits) - Pour construire de bonnes habitudes de développement
+- [Frameworks JavaScript en 2026 : adopter ou attendre](/blog/developpement-web/frameworks-javascript-2026) — pour appliquer les principes de code propre aux frameworks modernes
+- [Accessibilité web en pratique : les quatre corrections qui comptent vraiment](/blog/developpement-web/web-accessibilite-guide-pratique) — l'accessibilité est un aspect essentiel d'un code propre et bien structuré
+- *[Atomic Habits](/livres/atomic-habits)* — pour construire de bonnes habitudes de développement
 
 **Note des lecteurs : 4.9/5** - Un incontournable pour tout développeur professionnel

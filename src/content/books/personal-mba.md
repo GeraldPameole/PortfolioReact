@@ -13,7 +13,7 @@ relatedContent:
   - title: "Transformation numérique : commencer par les processus, pas par les outils"
     url: "/blog/transformation-digitale/transformation-numerique-entreprise"
     type: "article"
-  - title: "Leadership : former les équipes à la haute performance"
+  - title: "Leadership et performance : les 5 leviers qui font vraiment la différence"
     url: "/blog/leadership-management/leadership-equipes-performance"
     type: "article"
   - title: "The Lean Startup"

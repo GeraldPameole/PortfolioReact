@@ -10,10 +10,10 @@ amazonLink: "https://www.amazon.fr/Deep-Work-Focused-Success-Distracted/dp/14555
 keywords: "productivité, concentration, travail profond, distraction, focus, attention, performance cognitive, épanouissement professionnel"
 note: 4.8
 relatedContent:
-  - title: "Gestion du Temps: Guide Pratique pour les Professionnels Occupés"
+  - title: "Audit de temps : où va vraiment votre journée de travail"
     url: "/blog/productivite-methodes/gestion-temps-professionnels"
     type: "article"
-  - title: "La Méthode GTD Expliquée: Organisation et Productivité"
+  - title: "La méthode GTD expliquée : vider son esprit pour gagner en clarté"
     url: "/blog/productivite-methodes/methode-gtd-expliquee"
     type: "article"
   - title: "Atomic Habits"
@@ -36,10 +36,10 @@ Ce livre est essentiel pour quiconque cherche à accomplir un travail intellectu
 
 ## Lectures complémentaires recommandées
 
-Si vous avez apprécié "Deep Work", ces ressources pourraient vous intéresser :
+Si vous avez apprécié *Deep Work*, ces ressources pourraient vous intéresser :
 
-- [Gestion du Temps: Guide Pratique pour les Professionnels Occupés](/blog/productivite-methodes/gestion-temps-professionnels) - Pour approfondir les méthodes de gestion du temps
-- [La Méthode GTD Expliquée: Organisation et Productivité](/blog/productivite-methodes/methode-gtd-expliquee) - Une approche complémentaire à Deep Work pour organiser efficacement son travail
-- [Atomic Habits](/livres/atomic-habits) - Comment construire des habitudes durables, y compris celles de concentration profonde
+- [Audit de temps : où va vraiment votre journée de travail](/blog/productivite-methodes/gestion-temps-professionnels) — pour approfondir les méthodes de gestion du temps
+- [La méthode GTD expliquée : vider son esprit pour gagner en clarté](/blog/productivite-methodes/methode-gtd-expliquee) — une approche complémentaire à Deep Work pour organiser efficacement son travail
+- *[Atomic Habits](/livres/atomic-habits)* — comment construire des habitudes durables, y compris celles de concentration profonde
 
 **Note des lecteurs : 4.8/5** - Un livre qui transforme durablement la façon de travailler de ses lecteurs

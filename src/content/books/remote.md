@@ -10,10 +10,10 @@ amazonLink: "https://www.amazon.fr/Remote-Office-Not-Required/dp/0804137501"
 keywords: "télétravail, management à distance, équipes distribuées, travail remote, organisation, productivité, communication asynchrone, confiance, autonomie"
 note: 4.5
 relatedContent:
-  - title: "Management hybride : défis et opportunités"
+  - title: "Manager une équipe hybride : ce qui change vraiment"
     url: "/blog/leadership-management/management-hybride-defis-opportunites"
     type: "article"
-  - title: "Gestion des talents : fidélisation et rétention"
+  - title: "Fidéliser les talents : ce qui fait vraiment rester les gens"
     url: "/blog/gestion-talents/gestion-talents-fidelisation"
     type: "article"
   - title: "Deep Work"

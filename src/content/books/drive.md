@@ -10,10 +10,10 @@ amazonLink: "https://www.amazon.fr/Drive-Surprising-Truth-About-Motivates/dp/159
 keywords: "motivation, management, autonomie, maîtrise, sens, performance, engagement, récompenses, psychologie, leadership, équipes"
 note: 4.7
 relatedContent:
-  - title: "Gestion des talents : développement et performance"
+  - title: "Développer les talents internes — pourquoi ça échoue si souvent et comment le faire vraiment"
     url: "/blog/gestion-talents/gestion-talents-developpement"
     type: "article"
-  - title: "Gestion des talents : rémunération et motivation"
+  - title: "Rémunération et motivation — pourquoi l'argent seul ne suffit pas au-delà d'un certain seuil"
     url: "/blog/gestion-talents/gestion-talents-remuneration"
     type: "article"
   - title: "Start with Why"

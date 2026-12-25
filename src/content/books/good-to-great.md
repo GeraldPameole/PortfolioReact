@@ -10,10 +10,10 @@ amazonLink: "https://www.amazon.fr/Good-Great-Some-Companies-Others/dp/006662099
 keywords: "management, leadership, excellence organisationnelle, performance durable, culture d'entreprise, stratégie d'entreprise, changement organisationnel, succès commercial"
 note: 4.7
 relatedContent:
-  - title: "L'Importance du Leadership Authentique dans les Organisations Modernes"
+  - title: "Ce que le leadership change vraiment — autorité, influence et légitimité sans titre"
     url: "/blog/leadership-management/importance-leadership"
     type: "article"
-  - title: "Management hybride : Défis et opportunités pour les leaders"
+  - title: "Manager une équipe hybride : ce qui change vraiment"
     url: "/blog/leadership-management/management-hybride-defis-opportunites"
     type: "article"
   - title: "Zero to One"
@@ -36,10 +36,10 @@ Ce livre est indispensable pour tout dirigeant cherchant à transformer une orga
 
 ## Lectures complémentaires recommandées
 
-Si vous avez apprécié "Good to Great", ces ressources pourraient vous intéresser :
+Si vous avez apprécié *Good to Great*, ces ressources pourraient vous intéresser :
 
-- [L'Importance du Leadership](/blog/leadership-management/importance-leadership) - Approfondir les principes du leadership de niveau 5
-- [Gestion de Projet Agile: Meilleures Pratiques](/blog/gestion-projet/gestion-projet-agile-meilleures-pratiques) - Mettre en œuvre la discipline et l'agilité dans la gestion de projet
-- [The Lean Startup](/livres/lean-startup) - Appliquer des principes d'excellence dans le contexte entrepreneurial
+- [Ce que le leadership change vraiment — autorité, influence et légitimité sans titre](/blog/leadership-management/importance-leadership) — approfondir les principes du leadership de niveau 5
+- [Agile en pratique : sprint planning, backlog et rétrospectives qui servent vraiment](/blog/gestion-projet/gestion-projet-agile-meilleures-pratiques) — mettre en œuvre la discipline et l'agilité dans la gestion de projet
+- *[The Lean Startup](/livres/lean-startup)* — appliquer des principes d'excellence dans le contexte entrepreneurial
 
 **Note des lecteurs : 4.8/5** - Un classique incontournable du management moderne

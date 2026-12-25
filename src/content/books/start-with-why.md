@@ -10,13 +10,13 @@ amazonLink: "https://www.amazon.fr/Start-Why-Leaders-Inspire-Everyone/dp/1591846
 keywords: "leadership, purpose, motivation, vision, inspiration, communication, culture d'entreprise, cercle d'or, pourquoi, management"
 note: 4.6
 relatedContent:
-  - title: "L'importance du leadership dans la performance d'équipe"
+  - title: "Ce que le leadership change vraiment — autorité, influence et légitimité sans titre"
     url: "/blog/leadership-management/importance-leadership"
     type: "article"
-  - title: "Formation et leadership : développer les compétences managériales"
+  - title: "Se former au leadership : pourquoi la salle de classe ne suffit pas"
     url: "/blog/leadership-management/formation-leadership"
     type: "article"
-  - title: "Drive"
+  - title: "Drive : La vérité sur ce qui nous motive"
     url: "/livres/drive"
     type: "book"
 ---

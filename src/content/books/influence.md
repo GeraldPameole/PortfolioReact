@@ -10,10 +10,10 @@ amazonLink: "https://www.amazon.fr/Influence-Psychology-Persuasion-Robert-Cialdi
 keywords: "psychologie sociale, persuasion, influence, marketing, comportement humain, prise de décision, négociation, communication persuasive"
 note: 4.8
 relatedContent:
-  - title: "Email Marketing : Comment la Personnalisation Augmente les Conversions"
+  - title: "Email marketing et personnalisation : ce qui change vraiment les résultats"
     url: "/blog/marketing-communication/email-marketing-personnalisation"
     type: "article"
-  - title: "Négocier son Salaire : Techniques Avancées qui Fonctionnent"
+  - title: "Négocier son salaire : les techniques qui font vraiment la différence"
     url: "/blog/developpement-commercial/negocier-salaire-techniques-avancees"
     type: "article"
   - title: "Zero to One"
@@ -36,10 +36,10 @@ Ce livre est indispensable pour les marketeurs, vendeurs, négociateurs, mais au
 
 ## Lectures complémentaires recommandées
 
-Si vous avez apprécié "Influence", ces ressources pourraient vous intéresser :
+Si vous avez apprécié *Influence*, ces ressources pourraient vous intéresser :
 
-- [Négocier son Salaire: Techniques Avancées et Psychologie de la Persuasion](/blog/developpement-commercial/negocier-salaire-techniques-avancees) - Application concrète des principes d'influence dans un contexte professionnel
-- [Le Mentorat: Catalyseur Méconnu du Développement Professionnel](/blog/formation/mentoring-developpement-professionnel) - Comment l'influence positive peut transformer votre carrière
-- [Atomic Habits](/livres/atomic-habits) - Comprendre les mécanismes psychologiques derrière la formation des habitudes
+- [Négocier son salaire : les techniques qui font vraiment la différence](/blog/developpement-commercial/negocier-salaire-techniques-avancees) — application concrète des principes d'influence dans un contexte professionnel
+- [Mentorat en entreprise : comment structurer un programme qui fonctionne vraiment](/blog/formation/mentoring-developpement-professionnel) — comment l'influence positive peut transformer votre carrière
+- *[Atomic Habits](/livres/atomic-habits)* — comprendre les mécanismes psychologiques derrière la formation des habitudes
 
 **Note des lecteurs : 4.9/5** - Un classique intemporel de la psychologie comportementale
